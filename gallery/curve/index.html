@@ -23,7 +23,7 @@
     --ease:cubic-bezier(.22,1,.36,1);--dur:500ms;--dur-hover:300ms;
   }
 #galleryStage *{box-sizing:border-box;margin:0;padding:0}
-#galleryStage #stage{position:relative;width:100%;height:100%;overflow:hidden;background:#deded9;cursor:grab}
+#galleryStage #stage{position:relative;width:100%;height:100%;overflow:hidden;background:#deded9;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #galleryStage #stage.drag{cursor:grabbing}
 #galleryStage #stage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 #galleryStage /* B9 焦点环：可见、无障碍必需 */
@@ -183,13 +183,7 @@ body.nav-pinned header .nav-links{opacity:1;visibility:visible;transform:none;po
 @media(prefers-reduced-motion:reduce){header .nav-links{transition:none!important}}
 
 </style>
-<style id="ver-switch-css">
-.ver-switch{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:8px 12px;line-height:1;white-space:nowrap;transition:border-color .2s,background .2s}
-.ver-switch:hover{border-color:#999;background:rgba(0,0,0,.04)}
-.ver-switch .dot{width:6px;height:6px;border-radius:50%;background:var(--accent,#8a6f4e)}
-@media(max-width:640px){.ver-switch{font-size:10px;padding:7px 9px}}
-</style>
-</head>
+<style id="ver-switch-css">.ver-switch{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:8px 12px;line-height:1;white-space:nowrap;transition:border-color .2s,background .2s}.ver-switch:hover{border-color:#999;background:rgba(0,0,0,.04)}.ver-switch .dot{width:6px;height:6px;border-radius:50%;background:#8a6f4e}@media(max-width:640px){.ver-switch{font-size:10px;padding:7px 9px}}</style></head>
 <body>
 
 <header>
@@ -502,6 +496,7 @@ var SPACING=10.5, FRAMES_SIDE=9;
 var LIFE=30, SPEED=0;
 var _n=new THREE.Vector3(),_tgt=new THREE.Vector3();
 var SCROLL=0, dragging=false, lastX=0, paused=false, lastT=0;
+var _vel=0, _lastMoveT=0, _inertia=0;   /* 拖动惯量：让手机滑动像滚轮一样连续 */
 var scene,camera,renderer,raycaster,mouse,frames=[],hover=null;
 var wallTex,groundTex,vault,ground;
 
@@ -800,7 +795,16 @@ function update(dt){
 }
 function loop(t){
   var dt=Math.min(.05,(t-lastT)/1000);lastT=t;
-  update(paused?0:dt);renderer.render(scene,camera);requestAnimationFrame(loop);
+  /* 惯性滑行：松手后逐帧衰减推进，模拟滚轮连续滚动；期间不叠加自动播放 */
+  if(!dragging&&!paused&&Math.abs(_inertia)>.02){
+    SCROLL+=_inertia;
+    _inertia*=.92;                       /* 摩擦系数：越小停得越快 */
+    if(Math.abs(_inertia)<=.02)_inertia=0;
+    update(0);
+  }else{
+    update(paused?0:dt);
+  }
+  renderer.render(scene,camera);requestAnimationFrame(loop);
 }
 
 /* ---------- 交互 ---------- */
@@ -816,21 +820,39 @@ function pick(ev){
   while(o&&o.userData.idx===undefined&&o!==scene)o=o.parent;
   return (o&&o.userData.idx!==undefined)?o:null;
 }
+/* 指针/触摸拖动：手机灵敏度更高 + 松手惯性滑行，手感贴近滚轮 */
+function dragK(){return mobile?.085:(compact?.06:.045);}  /* 每像素推进量：动态读 mobile，避免 init 前取值失效 */
 stage.addEventListener('wheel',function(ev){
   if(ev.target.closest('.sheet,.lb'))return;  /* 产品库/弹层内仍可正常滚动 */
   ev.preventDefault();
   SCROLL-=ev.deltaY*.012;
+  _inertia=0;                                  /* 滚轮介入时终止惯性，避免叠加 */
 },{passive:false});
 stage.addEventListener('pointerdown',function(ev){
   if(ev.target.closest('button,a,.sheet,.lb'))return;
-  dragging=true;lastX=ev.clientX;stage.classList.add('drag');
+  dragging=true;lastX=ev.clientX;_vel=0;_inertia=0;_lastMoveT=performance.now();
+  stage.classList.add('drag');
   stage.setPointerCapture&&stage.setPointerCapture(ev.pointerId);
 });
 stage.addEventListener('pointermove',function(ev){
-  if(dragging){SCROLL+=(ev.clientX-lastX)*.045;lastX=ev.clientX;}
-  else{var f=pick(ev);if(f!==hover){hover=f;stage.style.cursor=f?'pointer':'';}}
-});
-window.addEventListener('pointerup',function(){dragging=false;stage.classList.remove('drag');});
+  if(dragging){
+    var dx=ev.clientX-lastX;
+    var now=performance.now(), dt=Math.max(1,now-_lastMoveT);
+    var step=dx*dragK();
+    SCROLL+=step;
+    _vel=step/dt*16;              /* 归一化到 ~60fps 的每帧位移 */
+    lastX=ev.clientX;_lastMoveT=now;
+  }else{var f=pick(ev);if(f!==hover){hover=f;stage.style.cursor=f?'pointer':'';}}
+},{passive:true});
+function endDrag(){
+  if(!dragging)return;
+  dragging=false;stage.classList.remove('drag');
+  /* 停手超过 90ms 视为已停，不触发惯性；否则把末速度转为滑行 */
+  var stale=performance.now()-_lastMoveT;
+  _inertia=(stale<90&&Math.abs(_vel)>.05)?_vel:0;
+}
+window.addEventListener('pointerup',endDrag);
+window.addEventListener('pointercancel',endDrag);
 stage.addEventListener('click',function(ev){
   if(ev.target.closest('button,a,.sheet,.lb'))return;
   var f=pick(ev);if(f)openLB(f.userData.idx);
