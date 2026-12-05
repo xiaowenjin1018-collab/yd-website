@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YOU DESIGN — Homepage Concepts</title>
+<style>
+  :root{ --ink:#1b1b1b; --muted:#6a6a6a; --line:#e4e2de; --bg:#f6f5f2; --accent:#8a6f4e; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; padding:0; background:var(--bg); color:var(--ink);
+    font-family:"Helvetica Neue",Arial,"PingFang SC","Microsoft YaHei",sans-serif; }
+  .wrap{ max-width:1080px; margin:0 auto; padding:64px 24px 80px; }
+  .brand{ font-size:12px; letter-spacing:.34em; color:var(--muted); text-transform:uppercase; }
+  h1{ font-size:clamp(28px,5vw,46px); font-weight:500; letter-spacing:-.01em; margin:18px 0 10px; }
+  .sub{ color:var(--muted); font-size:15px; line-height:1.7; max-width:640px; margin:0 0 44px; }
+  .grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:22px; }
+  .card{ position:relative; display:block; background:#fff; border:1px solid var(--line);
+    text-decoration:none; color:inherit; padding:0; overflow:hidden; transition:transform .25s,box-shadow .25s,border-color .25s; }
+  .card:hover{ transform:translateY(-4px); box-shadow:0 18px 40px rgba(0,0,0,.08); border-color:#c9c4bb; }
+  .thumb{ aspect-ratio:16/9; background:#eceae5; position:relative; overflow:hidden; }
+  .thumb canvas{ width:100%!important; height:100%!important; display:block; }
+  .thumb .ph{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center;
+    color:#b6b0a6; font-size:12px; letter-spacing:.2em; }
+  .meta{ padding:22px 24px 26px; }
+  .tag{ font-size:11px; letter-spacing:.22em; color:var(--accent); text-transform:uppercase; }
+  .name{ font-size:22px; margin:8px 0 8px; font-weight:500; }
+  .desc{ font-size:13px; color:var(--muted); line-height:1.65; margin:0 0 18px; }
+  .go{ font-size:12px; letter-spacing:.16em; text-transform:uppercase; border-bottom:1px solid var(--ink);
+    padding-bottom:3px; display:inline-block; }
+  .foot{ margin-top:46px; font-size:12px; color:#a09a90; letter-spacing:.05em; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">YOU DESIGN · Homepage Motion</div>
+  <h1>首页画廊走廊 · 两版方案</h1>
+  <p class="sub">两版采用不同的画廊空间结构，其余页面内容一致。点选下方任一方案查看完整官网预览；打开后可随时通过右上角切换另一版对比。</p>
+  <div class="grid">
+    <a class="card" href="curve/index.html">
+      <div class="thumb"><div class="ph">02 · CURVED PATH</div></div>
+      <div class="meta">
+        <div class="tag">Option 02</div>
+        <div class="name">弯曲路径版</div>
+        <p class="desc">画框沿弧线路径排布，侧墙随视线延伸，空间更具包裹感与行进感。</p>
+        <span class="go">查看此方案 →</span>
+      </div>
+    </a>
+    <a class="card" href="vault/index.html">
+      <div class="thumb"><div class="ph">03 · VAULTED HALL</div></div>
+      <div class="meta">
+        <div class="tag">Option 03</div>
+        <div class="name">拱形版</div>
+        <p class="desc">直中轴透视配合桶形拱顶与拱肋，轴线更端正，纵深更强烈。</p>
+        <span class="go">查看此方案 →</span>
+      </div>
+    </a>
+  </div>
+  <div class="foot">© YOU DESIGN — Architectural Grid</div>
+</div>
+<script>
+(function(){
+  var v=(new URLSearchParams(location.search).get('v')||'').toLowerCase();
+  if(v==='curve'||v==='vault'){ location.replace(v+'/index.html'); }
+})();
+</script>
+</body>
+</html>
