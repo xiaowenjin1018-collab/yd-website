@@ -2534,6 +2534,38 @@
 (function(){
   var grid=document.querySelector('.prod-grid');
   if(!grid) return;
+  /* CMS: rebuild the whole catalogue from content/products.json when available.
+     Falls back to the static cards below when opened from file:// or on any error. */
+  try{
+    if(location.protocol!=='file:'){
+      var xhr=new XMLHttpRequest();
+      xhr.open('GET','content/products.json?_='+Date.now(),false);
+      xhr.send(null);
+      if(xhr.status===200 && xhr.responseText){
+        var d=JSON.parse(xhr.responseText);
+        if(d && d.products && d.products.length){
+          function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+          function clip(s,n){s=String(s||'');return s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s}
+          var html='';
+          d.products.forEach(function(p){
+            var id=esc(p.id),nm=esc(p.name),code=esc(p.code),cat=esc(p.cat||'Objects');
+            var img=esc(p.img||''),desc=esc(clip(p.desc,150)),sp=p.spec||{};
+            var specHtml='';
+            if(sp.Width)specHtml+='<div>W <b>'+esc(sp.Width)+'</b></div>';
+            if(sp.MOQ)specHtml+='<div>MOQ <b>'+esc(sp.MOQ)+'</b></div>';
+            html+='<article class="pcard reveal" data-cat="'+cat+'" id="'+id+'">'
+              +'<div class="im"><a href="product-detail.html?id='+id+'"><img src="'+img+'" alt="'+nm+'" loading="lazy"></a></div>'
+              +'<div class="body"><div class="row"><span class="tag">'+cat+'</span><span class="code">'+code+'</span></div>'
+              +'<h4>'+nm+'</h4><p>'+desc+'</p>'
+              +'<div class="spec">'+specHtml+'</div>'
+              +'<div class="actions"><a class="btn-spec" href="product-detail.html?id='+id+'" style="display:flex;align-items:center;justify-content:center">View spec</a>'
+              +'<button class="btn-inq" data-rfq="'+nm+'">Inquire</button></div></div></article>';
+          });
+          grid.innerHTML=html;
+        }
+      }
+    }
+  }catch(e){}
   var cards=Array.prototype.slice.call(grid.querySelectorAll('.pcard'));
   var links=Array.prototype.slice.call(document.querySelectorAll('#catNav a'));
   var search=document.getElementById('catSearch'), sort=document.getElementById('catSort');
