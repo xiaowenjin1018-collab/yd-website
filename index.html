@@ -190,6 +190,50 @@ body.nav-pinned header .nav-links{opacity:1;visibility:visible;transform:none;po
 
 </style>
 <style id="mqb-ink-cta">.mobile-quote-bar .mqb-cta{background:#1c1c1c!important;color:#fff!important}.mobile-quote-bar .mqb-cta:hover{background:#000!important}</style>
+<style id="intro-magazine">
+/* ===== 01/INTRODUCTION 杂志错位排版（仅此一屏，作用域 .intro-hero） ===== */
+.intro-hero{display:block;scroll-margin-top:68px;background:#fff}
+.intro-hero .hero-l{
+  display:grid;
+  grid-template-columns:minmax(0,1.06fr) minmax(0,0.94fr);
+  grid-template-areas:
+    "idx   idx"
+    "head  copy"
+    "head  actions"
+    "meta  meta";
+  column-gap:72px;
+  max-width:1180px;
+  min-height:600px;
+  margin:0 auto;
+  padding:100px 48px 76px;
+  align-content:center;
+  justify-content:center;
+  box-sizing:border-box;
+}
+.intro-hero .idx{grid-area:idx;align-self:end;font-size:11px;letter-spacing:.32em;color:var(--gold);margin-bottom:52px}
+.intro-hero h1{grid-area:head;align-self:center;font-size:clamp(52px,6vw,92px);font-weight:400;line-height:.98;letter-spacing:-.04em;margin:0}
+.intro-hero h1 b{font-weight:700}
+.intro-hero p{grid-area:copy;align-self:end;font-size:15px;line-height:1.85;color:var(--muted);max-width:440px;margin:0;padding-bottom:18px}
+.intro-hero .hero-actions{grid-area:actions;align-self:start;margin-top:30px}
+.intro-hero .hero-meta{
+  grid-area:meta;display:grid;grid-template-columns:repeat(3,1fr);gap:0;
+  margin-top:84px;padding-top:22px;border-top:1px solid var(--line);
+}
+.intro-hero .hero-meta div{font-size:11px;color:var(--muted);letter-spacing:.1em;padding:0 30px;border-right:1px solid var(--line)}
+.intro-hero .hero-meta div:first-child{padding-left:0}
+.intro-hero .hero-meta div:last-child{border-right:none;padding-right:0}
+.intro-hero .hero-meta b{display:block;font-size:clamp(34px,3.4vw,48px);color:var(--ink);font-weight:400;letter-spacing:-.02em;margin-bottom:8px;line-height:1}
+@media(max-width:900px){
+  .intro-hero .hero-l{grid-template-columns:1fr;grid-template-areas:"idx" "head" "copy" "actions" "meta";min-height:auto;padding:64px 24px 56px;column-gap:0}
+  .intro-hero .idx{margin-bottom:28px}
+  .intro-hero h1{font-size:clamp(46px,12vw,68px)}
+  .intro-hero p{padding-bottom:0;margin-top:30px}
+  .intro-hero .hero-actions{margin-top:26px}
+  .intro-hero .hero-meta{margin-top:52px}
+  .intro-hero .hero-meta div{padding:0 12px;font-size:10px}
+  .intro-hero .hero-meta b{font-size:30px}
+}
+</style>
 </head>
 <body>
 
