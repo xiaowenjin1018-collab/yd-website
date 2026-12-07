@@ -875,8 +875,8 @@ function init(){
   startIntro();
 }
 function startIntro(){
-  if(introOn||introStarted())return;
-  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){markIntro();return;}
+  if(introOn)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){return;}
   introOn=true;introT=0;
   introFov0=Math.min(FOV+16,74);
   camera.fov=introFov0;camera.updateProjectionMatrix();
