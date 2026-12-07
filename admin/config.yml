@@ -63,7 +63,7 @@ collections:
                   - { name: Width, label: Width, widget: string, required: false }
                   - { name: Depth, label: Depth, widget: string, required: false }
                   - { name: Height, label: Height, widget: string, required: false }
-                  - { name: "Lead time", label: Lead time, widget: string, required: false }
+                  - { name: leadTime, label: Lead time, widget: string, required: false }
 
               - name: showGallery
                 label: In 3D gallery
