@@ -135,6 +135,13 @@
     *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
     .sheet{transition:opacity var(--dur-hover) var(--ease)}
   }
+#galleryStage /* 首次进入镜头推进：文案延迟浮现，进场结束不留任何遮罩 */
+  #stage.intro-run .hero,#galleryStage #stage.intro-run .hint,#galleryStage #stage.intro-run .tabs,#galleryStage #stage.intro-run .progress{opacity:0}
+#galleryStage #stage.intro-run .hero{transform:translateY(18px)}
+#galleryStage .hero,#galleryStage .hint,#galleryStage .tabs,#galleryStage .progress{transition:opacity .7s var(--ease),transform .7s var(--ease)}
+#galleryStage .intro-veil{position:absolute;inset:0;z-index:9;pointer-events:none;background:#1c1c1a;opacity:0;
+    transition:opacity .9s var(--ease)}
+#galleryStage #stage.intro-run .intro-veil{opacity:1;transition:none}
 #galleryStage #stage{position:absolute;inset:0;width:100%;height:100%;background:#deded9}
 #galleryStage .sheet,#galleryStage .lb{position:fixed;inset:0;z-index:300}
 #galleryStage .lb{z-index:310}
@@ -183,12 +190,7 @@ body.nav-pinned header .nav-links{opacity:1;visibility:visible;transform:none;po
 @media(prefers-reduced-motion:reduce){header .nav-links{transition:none!important}}
 
 </style>
-<style id="ver-switch-css">.ver-switch{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:8px 12px;line-height:1;white-space:nowrap;transition:border-color .2s,background .2s}.ver-switch:hover{border-color:#999;background:rgba(0,0,0,.04)}.ver-switch .dot{width:6px;height:6px;border-radius:50%;background:#8a6f4e}@media(max-width:640px){.ver-switch{font-size:10px;padding:7px 9px}}</style><style id="mqb-ink-cta">
-/* 底部询价 CTA：去金色，回归官网黑白调性（章总 2026-12-05 确认） */
-.mobile-quote-bar .mqb-cta{background:#1c1c1c!important;color:#fff!important}
-.mobile-quote-bar .mqb-cta:hover{background:#000!important}
-</style>
-</head>
+<style id="ver-switch-css">.ver-switch{display:inline-flex;align-items:center;gap:6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;border:1px solid var(--line);padding:8px 12px;line-height:1;white-space:nowrap;transition:border-color .2s,background .2s}.ver-switch:hover{border-color:#999;background:rgba(0,0,0,.04)}.ver-switch .dot{width:6px;height:6px;border-radius:50%;background:#8a6f4e}@media(max-width:640px){.ver-switch{font-size:10px;padding:7px 9px}}</style><style id="mqb-ink-cta">.mobile-quote-bar .mqb-cta{background:#1c1c1c!important;color:#fff!important}.mobile-quote-bar .mqb-cta:hover{background:#000!important}</style></head>
 <body>
 
 <header>
@@ -198,6 +200,7 @@ body.nav-pinned header .nav-links{opacity:1;visibility:visible;transform:none;po
 </header>
 
 <section class="gallery-hero" id="top"><div id="galleryStage"><div id="stage">
+  <div class="intro-veil"></div>
   <div class="vault-shade"></div>
   <div class="hero">
     <div class="eyebrow">YOU DESIGN · 画廊</div>
@@ -501,6 +504,9 @@ var SPACING=9, FRAMES_SIDE=14;  // 延长走廊：远端多放 4 框作为淡入
 var LIFE=30, SPEED=0;
 var _n=new THREE.Vector3(),_tgt=new THREE.Vector3();
 var SCROLL=0, dragging=false, lastX=0, paused=false, lastT=0;
+/* 首次进入镜头推进（localStorage 记忆，仅一次；拱形版独立 key） */
+var INTRO_KEY='yd_vault_intro_v1', introOn=false, introT=0, introDur=1800, introFov0=0;
+var ctxLost=false, emptyFrames=0;        /* 防护：WebGL 上下文丢失 / 空廊自愈计数 */
 var _vel=0, _lastMoveT=0, _inertia=0;   /* 拖动惯量：让手机滑动像滚轮一样连续 */
 var scene,camera,renderer,raycaster,mouse,frames=[],hover=null;
 var wallTex,groundTex,vault,ground;
@@ -777,6 +783,26 @@ function init(){
     renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});
     renderer.setPixelRatio(dpr); renderer.outputEncoding=THREE.sRGBEncoding;
     maxAniso=renderer.capabilities.getMaxAnisotropy();
+    /* 防护2：WebGL 上下文丢失自动恢复（切后台/GPU 回收导致空廊时自愈） */
+    renderer.domElement.addEventListener('webglcontextlost',function(ev){
+      ev.preventDefault();                /* 阻止默认才能触发恢复 */
+      ctxLost=true;
+    },false);
+    renderer.domElement.addEventListener('webglcontextrestored',function(){
+      ctxLost=false;
+      try{
+        for(var i=0;i<frames.length;i++){
+          var ud=frames[i].userData;
+          ['mat','art','box','lip','label','sh'].forEach(function(key){
+            var m=ud[key]&&ud[key].material;
+            if(m){m.needsUpdate=true;if(m.map)m.map.needsUpdate=true;}
+          });
+        }
+        if(wallTex)wallTex.needsUpdate=true;
+        if(groundTex)groundTex.needsUpdate=true;
+        emptyFrames=0;update(0);renderer.render(scene,camera);
+      }catch(e){}
+    },false);
     stage.insertBefore(renderer.domElement,stage.firstChild);
     raycaster=new THREE.Raycaster(); mouse=new THREE.Vector2();
     wallTex=makeWallTex(); groundTex=makeGroundTex();
@@ -801,11 +827,38 @@ function init(){
   renderer.domElement.style.width='100%';renderer.domElement.style.height='100%';
   update(0);
   if(!lastT){lastT=performance.now();requestAnimationFrame(loop);}
+  /* 首次进入：镜头推进（暗场→广角→正常），仅一次 */
+  startIntro();
+}
+function startIntro(){
+  if(introOn||introStarted())return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches){markIntro();return;}
+  introOn=true;introT=0;
+  introFov0=Math.min(FOV+16,74);
+  camera.fov=introFov0;camera.updateProjectionMatrix();
+  stage.classList.add('intro-run');
+  var veil=stage.querySelector('.intro-veil');
+  if(veil)veil.style.opacity='1';
+}
+function introStarted(){
+  try{return localStorage.getItem(INTRO_KEY)==='1';}catch(e){return false;}
+}
+function markIntro(){try{localStorage.setItem(INTRO_KEY,'1');}catch(e){}}
+function endIntro(){
+  if(!introOn)return;
+  introOn=false;introT=introDur;
+  camera.fov=FOV;camera.updateProjectionMatrix();
+  stage.classList.remove('intro-run');
+  var veil=stage.querySelector('.intro-veil');
+  if(veil)veil.style.transition='opacity .9s var(--ease)',veil.style.opacity='0';
+  markIntro();
 }
 
 /* ---------- 每帧 ---------- */
 function update(dt){
-  SCROLL+=SPEED*dt;
+  /* 防护1：SCROLL 数值守卫——异常值(NaN/Infinity)会让所有画框 fade=0 消失，出现空廊 */
+  if(!isFinite(SCROLL))SCROLL=0;
+  SCROLL+=SPEED*(isFinite(dt)?dt:0);
   var span=FRAMES_SIDE*SPACING;
   for(var i=0;i<frames.length;i++){
     var f=frames[i],ud=f.userData;
@@ -851,6 +904,17 @@ function update(dt){
 }
 function loop(t){
   var dt=Math.min(.05,(t-lastT)/1000);lastT=t;
+  /* 防护3：上下文丢失时不渲染（等恢复事件），避免空场景被当成正常帧 */
+  if(ctxLost){requestAnimationFrame(loop);return;}
+  /* 首次进入镜头推进：FOV 广→normal 缓动 + 暗场淡出，1.8s 后自动收尾 */
+  if(introOn){
+    introT+=dt*1000;
+    var p=Math.min(1,introT/introDur), ease=1-Math.pow(1-p,3);
+    camera.fov=introFov0+(FOV-introFov0)*ease;camera.updateProjectionMatrix();
+    var veil=stage.querySelector('.intro-veil');
+    if(veil)veil.style.opacity=String(Math.max(0,1-p/.42));
+    if(p>=1)endIntro();
+  }
   /* 惯性滑行：松手后逐帧衰减推进，模拟滚轮连续滚动；期间不叠加自动播放 */
   if(!dragging&&!paused&&Math.abs(_inertia)>.02){
     SCROLL+=_inertia;
@@ -860,6 +924,11 @@ function loop(t){
   }else{
     update(paused?0:dt);
   }
+  /* 防护3：连续多帧画框全不可见（异常空廊）→ 自动归零 SCROLL 恢复；正常远端淡入期不误判 */
+  var vis=0;
+  for(var vi=0;vi<frames.length;vi++){if(frames[vi].visible){vis++;break;}}
+  if(vis===0){emptyFrames++;if(emptyFrames>90){SCROLL=0;_inertia=0;emptyFrames=0;update(0);}}
+  else{emptyFrames=0;}
   renderer.render(scene,camera);requestAnimationFrame(loop);
 }
 
@@ -879,6 +948,10 @@ function pick(ev){
 }
 /* 指针/触摸拖动：手机灵敏度更高 + 松手惯性滑行，手感贴近滚轮 */
 function dragK(){return mobile?.085:(compact?.06:.045);}  /* 每像素推进量：动态读 mobile，避免 init 前取值失效 */
+/* 首次进入期间任何交互立即收尾，不阻塞用户 */
+['wheel','pointerdown','keydown'].forEach(function(k){
+  stage.addEventListener(k,function(){if(introOn)endIntro();},{passive:true,capture:true});
+});
 stage.addEventListener('wheel',function(ev){
   if(ev.target.closest('.sheet,.lb'))return;  /* 产品库/弹层内仍可正常滚动 */
   ev.preventDefault();
@@ -983,7 +1056,10 @@ window.__gallery={
   unfreeze:function(){paused=false;},resume:function(){paused=false;},
   state:function(){return {W:W,H:H,mobile:mobile,PR:PR,HW:HW,WALL_H:WALL_H,ARCH_H:ARCH_H,EYE:EYE,FOV:FOV,
     LOOKAHEAD:LOOKAHEAD,SPACING:SPACING,frames:frames.length,SCROLL:SCROLL,COUNT:COUNT,
-    renderer:!!renderer,three:THREE.REVISION};}
+    renderer:!!renderer,three:THREE.REVISION,
+    introOn:introOn,introFov:camera.fov,veilOpacity:+(stage.querySelector('.intro-veil')?.style.opacity||0),
+    introSeen:introStarted()};},
+  skipIntro:function(){endIntro();return this.state();}
 };
 init();
 })();
