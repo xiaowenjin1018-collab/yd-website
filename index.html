@@ -1131,7 +1131,7 @@ function _num(v){var n=parseFloat(String(v==null?'':v).replace(/[^\d.]/g,''));re
       i:np.length, c:p.code||'', n:p.name||'', t:p.cn||base.t||'', e:p.en||String(p.cat||'').toUpperCase(),
       d:p.desc||base.d||'', w:_num(sp.Width||base.w), dp:_num(sp.Depth||base.dp), h:_num(sp.Height||base.h),
       dm:base.dm||[sp.Width,sp.Depth,sp.Height].filter(Boolean).map(function(v){return String(v).replace(/\s*cm\s*/i,'')}).join(' × '),
-      lt:sp['Lead time']||base.lt||'', ar:_num(p.ar||base.ar),
+      lt:sp.leadTime||sp['Lead time']||base.lt||'', ar:_num(p.ar||base.ar),
       img:''
     });
     ni.push(baseImg(base) || p.galleryImg || p.img || '');
