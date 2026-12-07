@@ -1,0 +1,77 @@
+# YOU DESIGN · Content Studio configuration
+# Powered by Sveltia CMS (free, open source)
+# One product = gallery frame + catalogue card + detail page, all in sync.
+
+backend:
+  name: github
+  repo: xiaowenjin1018-collab/yd-website
+  branch: main
+
+# Uploaded images go to the gallery/ folder in the repo and are served from /gallery/
+media_folder: gallery
+public_folder: gallery
+
+site_url: https://youdesignart.com
+
+collections:
+  - name: products
+    label: Product catalogue
+    label_singular: Product
+    description: >-
+      ONE place for every product. Add a product here and it appears automatically in
+      the 3D gallery (if you switch "In 3D gallery" on), the Products catalogue, and
+      its own detail page. Buttons and links are generated for you. Click Publish to go live.
+    icon: photo_library
+    files:
+      - name: products
+        label: All products
+        file: content/products.json
+        format: json
+        fields:
+          - name: products
+            label: Products (order = catalogue order)
+            widget: list
+            summary: "{{fields.name}} — {{fields.code}}"
+            fields:
+              - { name: id, label: Product ID, widget: string, hint: "Unique number used in the detail-page link. Keep the existing one; for a new product use a new number like 3579001." }
+              - { name: code, label: Model code, widget: string, hint: "e.g. YD-4990" }
+              - { name: name, label: Product name, widget: string }
+              - name: cat
+                label: Category
+                widget: select
+                options: ["Seating", "Tables", "Storage", "Bedroom", "Bath", "Objects", "Lighting"]
+                hint: "Used to filter this product in the catalogue."
+              - { name: img, label: Main image, widget: image, hint: "Used on the catalogue card and detail page. Upload or pick from gallery/." }
+              - name: gallery
+                label: Detail-page images
+                label_singular: Image
+                widget: list
+                hint: "Extra photos shown as thumbnails on the detail page. The main image is added automatically as the first one."
+                field: { name: src, label: Image, widget: image }
+              - { name: desc, label: Short description, widget: text, hint: "One or two lines shown on the catalogue card and at the top of the detail page." }
+              - name: paras
+                label: Detail-page sections
+                label_singular: Section
+                widget: list
+                hint: "Longer paragraphs on the detail page. Each item becomes a section."
+                field: { name: text, label: Paragraph, widget: text }
+              - name: spec
+                label: Specification
+                widget: object
+                fields:
+                  - { name: MOQ, label: MOQ, widget: string, required: false }
+                  - { name: Width, label: Width, widget: string, required: false }
+                  - { name: Depth, label: Depth, widget: string, required: false }
+                  - { name: Height, label: Height, widget: string, required: false }
+                  - { name: "Lead time", label: Lead time, widget: string, required: false }
+
+              - name: showGallery
+                label: In 3D gallery
+                widget: boolean
+                default: false
+                hint: "Turn ON to show this product as a frame in the homepage 3D corridor."
+              - { name: galleryImg, label: 3D-gallery image, widget: image, required: false, hint: "Optional. A clean, landscape product photo looks best in the corridor. Leave empty to reuse the main image." }
+              - { name: galleryOrder, label: 3D-gallery order, widget: number, value_type: int, required: false, hint: "Lower numbers appear first. Only used when In 3D gallery is ON." }
+              - { name: ar, label: Image aspect ratio, widget: number, value_type: float, step: 0.01, required: false, hint: "Width ÷ height of the gallery image. Only used in the 3D corridor." }
+              - { name: cn, label: Category (CN), widget: string, required: false, hint: "Shown on the 3D-gallery label, e.g. 座椅" }
+              - { name: en, label: Category (EN), widget: string, required: false, hint: "Shown on the 3D-gallery label, e.g. SEATING" }
