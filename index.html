@@ -1118,6 +1118,7 @@ function _num(v){var n=parseFloat(String(v==null?'':v).replace(/[^\d.]/g,''));re
   var lib=_xj('content/products.json');
   if(!lib||!lib.products||!lib.products.length) return;
   var byCode={}; for(var i=0;i<PRODS.length;i++) byCode[String(PRODS[i].c).replace(/^YD-/,'')]=PRODS[i];
+  function baseImg(b){return b&&b.i!=null&&IMGS[b.i]?IMGS[b.i]:''} // 内联 base64 图，按原画廊索引
   var sel=lib.products.filter(function(p){return p.showGallery===true;});
   if(!sel.length) return;
   sel.sort(function(a,b){return (a.galleryOrder==null?999:a.galleryOrder)-(b.galleryOrder==null?999:b.galleryOrder)});
@@ -1131,9 +1132,9 @@ function _num(v){var n=parseFloat(String(v==null?'':v).replace(/[^\d.]/g,''));re
       d:p.desc||base.d||'', w:_num(sp.Width||base.w), dp:_num(sp.Depth||base.dp), h:_num(sp.Height||base.h),
       dm:base.dm||[sp.Width,sp.Depth,sp.Height].filter(Boolean).map(function(v){return String(v).replace(/\s*cm\s*/i,'')}).join(' × '),
       lt:sp['Lead time']||base.lt||'', ar:_num(p.ar||base.ar),
-      img: base.img || p.galleryImg || p.img || ''
+      img:''
     });
-    ni.push(base.img || p.galleryImg || p.img || '');
+    ni.push(baseImg(base) || p.galleryImg || p.img || '');
   });
   PRODS=np; IMGS=ni; COUNT=np.length;
 })();
