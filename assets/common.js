@@ -1,6 +1,110 @@
 /* YOU DESIGN — shared interactions for all 4 schemes */
 
 document.addEventListener('DOMContentLoaded', function () {
+  /* ============================================================
+     Dynamic site images — rendered from content/site-images.json.
+     Runs FIRST so carousels and reveal observers see the final DOM.
+     If the config cannot be read (e.g. file:// CORS), the static
+     HTML already in each container is left untouched as a fallback.
+     ============================================================ */
+  (function () {
+    var cfg = null;
+    try {
+      var xhr = new XMLHttpRequest();
+      xhr.open('GET', 'content/site-images.json', false);
+      xhr.send(null);
+      if (xhr.status === 200 || (xhr.status === 0 && xhr.responseText)) {
+        cfg = JSON.parse(xhr.responseText);
+      }
+    } catch (e) { cfg = null; }
+    if (!cfg || !cfg.groups) return;
+
+    var byId = {};
+    cfg.groups.forEach(function (g) { byId[g.id] = g; });
+
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+    function itag(it) {
+      return '<img src="' + esc(it.img) + '" alt="' + esc(it.alt || '') + '" loading="lazy">';
+    }
+    function anchor(it, fallback) {
+      return '<a href="' + esc(it.link || fallback) + '">';
+    }
+    function render(g, host) {
+      var items = g.items || [];
+      switch (g.type) {
+        case 'single':
+          var im = host.querySelector ? host.querySelector('img') : null;
+          if (im && items[0]) {
+            if (items[0].img) im.setAttribute('src', items[0].img);
+            if (items[0].alt != null) im.setAttribute('alt', items[0].alt);
+          }
+          return;
+        case 'carousel':
+          var track = host.querySelector('.car-track');
+          var dots = host.querySelector('.car-dots');
+          if (track) track.innerHTML = items.map(function (it, i) {
+            return '<figure class="car-slide' + (i === 0 ? ' active' : '') + '">' +
+              itag(it) + '<figcaption>' + esc(it.title || '') + '</figcaption></figure>';
+          }).join('');
+          if (dots) dots.innerHTML = items.map(function (it, i) {
+            return '<button class="car-dot' + (i === 0 ? ' active' : '') + '" aria-label="Slide ' + (i + 1) + '"></button>';
+          }).join('');
+          return;
+        case 'jstrip':
+          host.innerHTML = items.map(function (it) {
+            return '<div class="jstrip">' + itag(it) + '<div>' + esc(it.title || '') + '</div></div>';
+          }).join('');
+          return;
+        case 'mat':
+          host.innerHTML = items.map(function (it) {
+            return '<article class="mat reveal"><div class="sw">' + itag(it) +
+              '</div><div class="mbody"><h4>' + esc(it.title || '') + '</h4><p>' + esc(it.desc || '') + '</p></div></article>';
+          }).join('');
+          return;
+        case 'app':
+          var linked = host.getAttribute('data-linked') === '1';
+          host.innerHTML = items.map(function (it) {
+            var inner = '<div class="aph">' + itag(it) + '</div><div class="ab"><div class="an">' +
+              esc(it.meta || '') + '</div><h4>' + esc(it.title || '') + '</h4><p>' + esc(it.desc || '') + '</p></div>';
+            return linked ? anchor(it, '#') + inner + '</a>' : '<article class="app reveal">' + inner + '</article>';
+          }).join('');
+          return;
+        case 'bt':
+          host.innerHTML = items.map(function (it) {
+            var l = esc(it.link || 'blog-post.html');
+            return '<article class="bt reveal"><a href="' + l + '"><div class="btim">' + itag(it) +
+              '</div></a><div class="btb"><div class="btm">' + esc(it.meta || '') + '</div><h4><a href="' + l + '">' +
+              esc(it.title || '') + '</a></h4><p>' + esc(it.desc || '') + '</p><a class="read" href="' + l + '">Read article</a></div></article>';
+          }).join('');
+          return;
+        case 'plain':
+          host.innerHTML = items.map(itag).join('');
+          return;
+        case 'jcard':
+          host.innerHTML = items.map(function (it) {
+            return '<div class="jcard">' + itag(it) + '<b>' + esc(it.title || '') + '</b><span>' + esc(it.desc || '') + '</span></div>';
+          }).join('');
+          return;
+        case 'blogcard':
+          host.innerHTML = items.map(function (it) {
+            var l = esc(it.link || 'blog-post.html');
+            return '<article class="blog-card reveal"><a href="' + l + '"><div class="bim">' + itag(it) +
+              '</div></a><div class="bbody"><div class="bmeta">' + esc(it.meta || '') + '</div><h3><a href="' + l + '">' +
+              esc(it.title || '') + '</a></h3><p>' + esc(it.desc || '') + '</p><a class="read" href="' + l + '">Read article</a></div></article>';
+          }).join('');
+          return;
+      }
+    }
+    document.querySelectorAll('[data-slot]').forEach(function (host) {
+      var g = byId[host.getAttribute('data-slot')];
+      if (g) render(g, host);
+    });
+  })();
+
   // WhatsApp deep link with pre-filled enquiry text — lowers the friction to start a B2B chat
   var waNumber = '8613434835596';
   var waText = encodeURIComponent("Hello! I'm interested in your custom furniture. Could you please send your catalogue and a quotation?");
