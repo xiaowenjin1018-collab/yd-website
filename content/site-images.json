@@ -1,376 +1,380 @@
 {
- "version": 1,
- "images": [
+ "version": 2,
+ "groups": [
   {
-   "id": "img01",
-   "label": "首页/木作 · Imperfectio S 品类卡图",
-   "path": "refs/cat_173644952.jpg",
-   "pages": [
-    "首页",
-    "固定木作"
-   ],
-   "alsoInProducts": true,
-   "replaced": false
+   "id": "home-story",
+   "page": "首页",
+   "label": "03 产品故事主图",
+   "file": "index.html",
+   "type": "single",
+   "editable": false,
+   "items": [
+    {
+     "img": "refs/joinery-scene-ai.jpg",
+     "alt": "Black velvet statement chair with a hand-finished gold-leaf base"
+    }
+   ]
   },
   {
-   "id": "img02",
-   "label": "首页 · Angra Black 品类卡图",
-   "path": "refs/cat_173625705.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": true,
-   "replaced": false
+   "id": "home-carousel",
+   "page": "首页",
+   "label": "04 酒柜轮播",
+   "file": "index.html",
+   "type": "carousel",
+   "editable": true,
+   "items": [
+    {
+     "img": "refs/wine-hero-clean.jpg",
+     "alt": "Golden circular wine cabinet in a dark green lounge",
+     "title": "The Art of Storage — Signature Collection"
+    },
+    {
+     "img": "refs/wine-mechanical-crop.jpg",
+     "alt": "Mechanical Luxury carved wine cabinet",
+     "title": "Mechanical Luxury — Crafted to Impress"
+    },
+    {
+     "img": "refs/wine-future-crop.jpg",
+     "alt": "Future Bloom silver wine cabinet",
+     "title": "Future Bloom — Metal, Power & Light"
+    }
+   ]
   },
   {
-   "id": "img03",
-   "label": "首页 · Fortuna 单椅",
-   "path": "refs/173638780.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": true,
-   "replaced": false
+   "id": "home-jstrip",
+   "page": "首页",
+   "label": "05 工艺细节图带",
+   "file": "index.html",
+   "type": "jstrip",
+   "editable": true,
+   "items": [
+    {
+     "img": "refs/173669785.jpg",
+     "alt": "Hand-applied gold leaf on layered stone",
+     "title": "Gold-leaf finish"
+    },
+    {
+     "img": "refs/173674059.jpg",
+     "alt": "Natural marble with gilt edge",
+     "title": "Stone & marble"
+    },
+    {
+     "img": "refs/factory-33308282.jpg",
+     "alt": "Our woodworking workshop",
+     "title": "Own woodworking factory"
+    },
+    {
+     "img": "refs/factory-33308284.jpg",
+     "alt": "Hand finishing in our workshop",
+     "title": "Hand-finished"
+    }
+   ]
   },
   {
-   "id": "img04",
-   "label": "首页 · Heritage 品类卡图",
-   "path": "refs/cat_173644790.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": true,
-   "replaced": false
+   "id": "home-mats",
+   "page": "首页",
+   "label": "06 材料与饰面",
+   "file": "index.html",
+   "type": "mat",
+   "editable": true,
+   "items": [
+    {
+     "img": "refs/173635187.jpg",
+     "alt": "Gold-leaf carved chair with hand-applied foil",
+     "title": "Gold leaf",
+     "desc": "Hand-applied foil on carved and polished surfaces."
+    },
+    {
+     "img": "refs/173666943.jpg",
+     "alt": "Black natural stone with gold metalwork",
+     "title": "Natural marble",
+     "desc": "Veined stone, sealed and honed to a soft sheen."
+    },
+    {
+     "img": "refs/173644843.jpg",
+     "alt": "Emerald velvet upholstery",
+     "title": "Velvet",
+     "desc": "Dense, colour-fast fabric in custom shades."
+    },
+    {
+     "img": "refs/173644790.jpg",
+     "alt": "Hand-painted blue and white porcelain",
+     "title": "Hand-painted ceramic",
+     "desc": "Original motifs fired onto porcelain and glass."
+    }
+   ]
   },
   {
-   "id": "img05",
-   "label": "首页 · Mechanical Luxury 酒柜",
-   "path": "refs/wine-mechanical-crop.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": true,
-   "replaced": false
+   "id": "home-apps",
+   "page": "首页",
+   "label": "09 应用场景",
+   "file": "index.html",
+   "type": "app",
+   "editable": true,
+   "items": [
+    {
+     "img": "refs/173644952.jpg",
+     "alt": "Sculptural seating in a private villa",
+     "meta": "01 / Residential",
+     "title": "Private villas",
+     "desc": "Statement pieces and full-room joinery for private residences, customised to the architecture."
+    },
+    {
+     "img": "refs/173638624.jpg",
+     "alt": "Dining setting for hospitality project",
+     "meta": "02 / Hospitality",
+     "title": "Hotels & clubs",
+     "desc": "Dining, lounge and suite packages built to contract standards and delivery schedules."
+    },
+    {
+     "img": "refs/joinery-scene-ai.jpg",
+     "alt": "Bespoke seating specified for an interior design project",
+     "meta": "03 / Interior design",
+     "title": "Designer projects",
+     "desc": "From a sketch or moodboard to shop drawings, samples and production-ready specification."
+    },
+    {
+     "img": "refs/wine-mechanical-crop.jpg",
+     "alt": "Bespoke joinery for bespoke project",
+     "meta": "04 / Bespoke",
+     "title": "One-off commissions",
+     "desc": "1:1 reproduction and completely new designs — size, material, finish and metalwork configurable."
+    }
+   ]
   },
   {
-   "id": "img06",
-   "label": "首页 · Future Bloom 酒柜",
-   "path": "refs/wine-future-crop.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": true,
-   "replaced": false
+   "id": "home-journal",
+   "page": "首页",
+   "label": "11 博客精选",
+   "file": "index.html",
+   "type": "bt",
+   "editable": true,
+   "items": [
+    {
+     "img": "refs/173653154.jpg",
+     "alt": "N°11 bar stool - bar chairs article",
+     "meta": "Living · 2025-01-08",
+     "title": "Why Bar Chairs Are A Must-Have for Modern Kitchens And Home Bars",
+     "desc": "How the kitchen island became a social hub — and why the right seating changes the room.",
+     "link": "blog-post.html?id=a1"
+    },
+    {
+     "img": "refs/173631957.jpg",
+     "alt": "Dining table materials article",
+     "meta": "Materials · 2025-01-07",
+     "title": "Wood, Glass, Or Metal? Choosing The Right Material for Your Dining Table",
+     "desc": "A practical comparison of aesthetics, durability and care for three classic table materials.",
+     "link": "blog-post.html?id=a2"
+    },
+    {
+     "img": "refs/173638816.jpg",
+     "alt": "Console table article",
+     "meta": "Living · 2025-01-06",
+     "title": "How To Choose The Perfect Console Table for Your Home Decor",
+     "desc": "Size, proportion and placement — the details that make a console table work in any room.",
+     "link": "blog-post.html?id=a3"
+    }
+   ]
   },
   {
-   "id": "img07",
-   "label": "首页 · 定制座椅场景",
-   "path": "refs/joinery-scene-ai.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
+   "id": "home-capability",
+   "page": "首页",
+   "label": "08 自有工厂",
+   "file": "index.html",
+   "type": "single",
+   "editable": false,
+   "items": [
+    {
+     "img": "refs/factory-33308281.jpg",
+     "alt": "Upholstery workshop in our own factory"
+    }
+   ]
   },
   {
-   "id": "img08",
-   "label": "首页 · 金色环形酒柜 主视觉",
-   "path": "refs/wine-hero-clean.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": true,
-   "replaced": false
+   "id": "about-who",
+   "page": "关于我们",
+   "label": "Who we are 主图",
+   "file": "about.html",
+   "type": "single",
+   "editable": false,
+   "items": [
+    {
+     "img": "refs/173631641.jpg",
+     "alt": "Hand-finished cabinet"
+    }
+   ]
   },
   {
-   "id": "img09",
-   "label": "首页/木作 · 深色凹槽护墙板",
-   "path": "refs/joinery-feature-ai.jpg",
-   "pages": [
-    "首页",
-    "固定木作"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
+   "id": "about-factory",
+   "page": "关于我们",
+   "label": "工厂车间图墙",
+   "file": "about.html",
+   "type": "plain",
+   "editable": true,
+   "items": [
+    {
+     "img": "refs/factory-33308281.jpg",
+     "alt": "Factory workshop"
+    },
+    {
+     "img": "refs/factory-33308282.jpg",
+     "alt": "Factory workshop"
+    },
+    {
+     "img": "refs/factory-33308283.jpg",
+     "alt": "Factory workshop"
+    },
+    {
+     "img": "refs/factory-33308284.jpg",
+     "alt": "Factory workshop"
+    },
+    {
+     "img": "refs/factory-33308285.jpg",
+     "alt": "Factory workshop"
+    },
+    {
+     "img": "refs/factory-33308286.jpg",
+     "alt": "Factory workshop"
+    }
+   ]
   },
   {
-   "id": "img10",
-   "label": "首页 · 手工金箔叠层工艺",
-   "path": "refs/173669785.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": true,
-   "replaced": false
+   "id": "joinery-visual",
+   "page": "固定木作",
+   "label": "木作主视觉",
+   "file": "joinery.html",
+   "type": "single",
+   "editable": false,
+   "items": [
+    {
+     "img": "refs/joinery-feature-ai.jpg",
+     "alt": "Dark fluted wall panelling with gold-leaf inlay and an integrated marble bar — bespoke architectural joinery"
+    }
+   ]
   },
   {
-   "id": "img11",
-   "label": "首页 · 天然大理石鎏金边细节",
-   "path": "refs/173674059.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": true,
-   "replaced": false
+   "id": "joinery-scope",
+   "page": "固定木作",
+   "label": "业务范围四宫格",
+   "file": "joinery.html",
+   "type": "jcard",
+   "editable": true,
+   "items": [
+    {
+     "img": "refs/jcard-wall.jpg",
+     "alt": "Dark fluted feature wall with hand-applied gold-leaf inlay lines",
+     "title": "Wall panelling & feature walls",
+     "desc": "Fluted, carved, gold-leaf and lacquered finishes. Panels are dry-assembled and site-fitted with concealed fixings."
+    },
+    {
+     "img": "refs/jcab-cabinet.jpg",
+     "alt": "Integrated bar cabinet with black marble niche, crystal glasses and gold shelf",
+     "title": "Integrated cabinetry",
+     "desc": "Bar, wine, TV, closet and vanity systems built around the architecture, with stone, metal and glass details."
+    },
+    {
+     "img": "refs/jcab-door.jpg",
+     "alt": "Dark fluted door leaf with architectural frame and gold-leaf inlay trims",
+     "title": "Doors & architectural trims",
+     "desc": "Door leaves, frames, skirting and cornices made in our own woodworking factory to match the room."
+    },
+    {
+     "img": "refs/jcab-ceiling.jpg",
+     "alt": "Coffered ceiling with mouldings, concealed cove lighting and gold-leaf inlay",
+     "title": "Ceilings & light coves",
+     "desc": "Mouldings, coffers and concealed lighting details, hand-finished and checked before dispatch."
+    }
+   ]
   },
   {
-   "id": "img12",
-   "label": "首页/关于 · 木工车间",
-   "path": "refs/factory-33308282.jpg",
-   "pages": [
-    "首页",
-    "关于我们"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
+   "id": "joinery-related",
+   "page": "固定木作",
+   "label": "相关家具",
+   "file": "joinery.html",
+   "type": "app",
+   "editable": true,
+   "items": [
+    {
+     "img": "refs/cat_173644952.jpg",
+     "alt": "Imperfectio S sofa",
+     "meta": "Seating",
+     "title": "Imperfectio S",
+     "desc": "Sculptural seating to carry the same finish language.",
+     "link": "product-detail.html?id=3574990"
+    },
+    {
+     "img": "refs/173634104.jpg",
+     "alt": "Dining table in dark wood and gold leaf",
+     "meta": "Tables",
+     "title": "Lapiaz dining",
+     "desc": "Solid wood and gold leaf, made to your dimensions.",
+     "link": "product-detail.html?id=3572957"
+    },
+    {
+     "img": "refs/173631641.jpg",
+     "alt": "Gold-leaf cabinet",
+     "meta": "Storage",
+     "title": "Cabinetry & storage",
+     "desc": "Freestanding pieces that match the built-in joinery.",
+     "link": "products.html#storage"
+    },
+    {
+     "img": "refs/factory-33308281.jpg",
+     "alt": "Our workshop",
+     "meta": "Factory",
+     "title": "Inside our workshops",
+     "desc": "The people and processes behind every piece.",
+     "link": "about.html"
+    }
+   ]
   },
   {
-   "id": "img13",
-   "label": "首页/关于 · 手工涂装车间",
-   "path": "refs/factory-33308284.jpg",
-   "pages": [
-    "首页",
-    "关于我们"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
+   "id": "cert-wall",
+   "page": "资质证书",
+   "label": "证书墙",
+   "file": "certificates.html",
+   "type": "single",
+   "editable": false,
+   "items": [
+    {
+     "img": "refs/cert-wall.jpg",
+     "alt": "Certificate wall: CE, FCC, test report, RoHS, CTB / UKCA"
+    }
+   ]
   },
   {
-   "id": "img14",
-   "label": "首页 · 金箔雕刻椅细节",
-   "path": "refs/173635187.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": true,
-   "replaced": false
-  },
-  {
-   "id": "img15",
-   "label": "首页 · 黑天然石材配金边细节",
-   "path": "refs/173666943.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": true,
-   "replaced": false
-  },
-  {
-   "id": "img16",
-   "label": "首页 · 祖母绿丝绒面料细节",
-   "path": "refs/173644843.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img17",
-   "label": "首页 · 手绘青花瓷凳",
-   "path": "refs/173644790.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img18",
-   "label": "首页/关于/木作 · 软包车间",
-   "path": "refs/factory-33308281.jpg",
-   "pages": [
-    "首页",
-    "关于我们",
-    "固定木作"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img19",
-   "label": "首页/详情 · 雕塑感座椅场景",
-   "path": "refs/173644952.jpg",
-   "pages": [
-    "首页",
-    "产品详情"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img20",
-   "label": "首页 · 酒店餐厅陈设",
-   "path": "refs/173638624.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img21",
-   "label": "首页 · N°11 吧椅",
-   "path": "refs/173653154.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": true,
-   "replaced": false
-  },
-  {
-   "id": "img22",
-   "label": "首页/博客 · 餐桌材质专题图",
-   "path": "refs/173631957.jpg",
-   "pages": [
-    "首页",
-    "博客列表"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img23",
-   "label": "首页/博客 · 玄关桌专题图",
-   "path": "refs/173638816.jpg",
-   "pages": [
-    "首页",
-    "博客列表"
-   ],
-   "alsoInProducts": true,
-   "replaced": false
-  },
-  {
-   "id": "img24",
-   "label": "首页 · 雕塑感镀金休闲椅 主视觉",
-   "path": "refs/173625705.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img25",
-   "label": "首页 · 米色定制沙发",
-   "path": "refs/173652654.jpg",
-   "pages": [
-    "首页"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img26",
-   "label": "关于/木作 · 手工饰面柜",
-   "path": "refs/173631641.jpg",
-   "pages": [
-    "关于我们",
-    "固定木作"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img27",
-   "label": "关于我们 · 车间图 3",
-   "path": "refs/factory-33308283.jpg",
-   "pages": [
-    "关于我们"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img28",
-   "label": "关于我们 · 车间图 5",
-   "path": "refs/factory-33308285.jpg",
-   "pages": [
-    "关于我们"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img29",
-   "label": "关于我们 · 车间图 6",
-   "path": "refs/factory-33308286.jpg",
-   "pages": [
-    "关于我们"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img30",
-   "label": "固定木作 · 深色凹槽造型墙",
-   "path": "refs/jcard-wall.jpg",
-   "pages": [
-    "固定木作"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img31",
-   "label": "固定木作 · 嵌入式吧柜",
-   "path": "refs/jcab-cabinet.jpg",
-   "pages": [
-    "固定木作"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img32",
-   "label": "固定木作 · 弧形门扇",
-   "path": "refs/jcab-door.jpg",
-   "pages": [
-    "固定木作"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img33",
-   "label": "固定木作 · 藻井式吊顶",
-   "path": "refs/jcab-ceiling.jpg",
-   "pages": [
-    "固定木作"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img34",
-   "label": "固定木作 · 深色木质餐桌",
-   "path": "refs/173634104.jpg",
-   "pages": [
-    "固定木作"
-   ],
-   "alsoInProducts": true,
-   "replaced": false
-  },
-  {
-   "id": "img35",
-   "label": "资质证书 · 证书墙（CE/FCC/检测）",
-   "path": "refs/cert-wall.jpg",
-   "pages": [
-    "资质证书"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
-  },
-  {
-   "id": "img36",
-   "label": "博客 · 吧椅精选 封面",
-   "path": "refs/173631306.jpg",
-   "pages": [
-    "博客列表",
-    "博客文章"
-   ],
-   "alsoInProducts": false,
-   "replaced": false
+   "id": "blog-list",
+   "page": "博客列表",
+   "label": "文章卡片",
+   "file": "blog.html",
+   "type": "blogcard",
+   "editable": true,
+   "items": [
+    {
+     "img": "refs/173631306.jpg",
+     "alt": "Why Bar Chairs Are A Must-Have for Modern Kitchens And Home Bars",
+     "meta": "Living · 2025-01-08",
+     "title": "Why Bar Chairs Are A Must-Have for Modern Kitchens And Home Bars",
+     "desc": "In recent years, the design of modern kitchens and home bars has undergone significant transformation. No longer just spaces for meal preparation or mixing drinks, these ...",
+     "link": "blog-post.html?id=a1"
+    },
+    {
+     "img": "refs/173631957.jpg",
+     "alt": "Wood, Glass, Or Metal? Choosing The Right Material for Your Dining Table",
+     "meta": "Materials · 2025-01-07",
+     "title": "Wood, Glass, Or Metal? Choosing The Right Material for Your Dining Table",
+     "desc": "Choosing the right material for your dining table is one of the most important decisions when designing or updating your dining area. The dining table is often the focal ...",
+     "link": "blog-post.html?id=a2"
+    },
+    {
+     "img": "refs/173638816.jpg",
+     "alt": "How To Choose The Perfect Console Table for Your Home Decor",
+     "meta": "Living · 2025-01-06",
+     "title": "How To Choose The Perfect Console Table for Your Home Decor",
+     "desc": "A console table is one of those versatile pieces of furniture that can transform any space in your home, from entryways to living rooms, or even bedrooms. Its elegance an...",
+     "link": "blog-post.html?id=a3"
+    }
+   ]
   }
  ]
 }
