@@ -167,6 +167,32 @@ td.name .sub{display:block;color:var(--muted);font-size:11px;margin-top:2px;over
 .toast.show{opacity:1}
 .toast.err{background:#8f3333}
 
+/* ---------- 模块切换 tab ---------- */
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin-bottom:22px}
+.tabs button{padding:12px 22px;border:0;border-bottom:2px solid transparent;background:transparent;color:var(--muted);cursor:pointer;font-size:13px;letter-spacing:.04em}
+.tabs button.cur{color:var(--ink);border-bottom-color:var(--gold);font-weight:600}
+
+/* ---------- 页面图片管理 ---------- */
+.img-intro{background:#faf9f6;border:1px solid var(--line);border-left:3px solid var(--gold-soft);padding:14px 16px;font-size:12px;color:var(--muted);line-height:1.8;margin-bottom:20px}
+.img-intro b{color:var(--ink)}
+.img-group{margin-bottom:30px}
+.img-group>h3{font:500 15px/1.3 Georgia,serif;margin:0 0 4px;display:flex;align-items:center;gap:10px}
+.img-group>h3 .cnt{font:11px/1 var(--sans);color:var(--muted);letter-spacing:.06em}
+.img-group .gdesc{font-size:11px;color:var(--muted);margin-bottom:14px}
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.img-card{background:var(--panel);border:1px solid var(--line);overflow:hidden;display:flex;flex-direction:column}
+.img-card .shot{width:100%;aspect-ratio:16/10;object-fit:cover;background:#e9e8e3;display:block}
+.img-card .info{padding:12px 13px 13px}
+.img-card .lab{font-size:12px;line-height:1.5;margin-bottom:3px}
+.img-card .pth{font:10px/1.4 ui-monospace,monospace;color:var(--muted);word-break:break-all;margin-bottom:6px}
+.img-card .flags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.img-card .fl{font-size:10px;padding:2px 7px;border:1px solid var(--line);color:var(--muted)}
+.img-card .fl.chg{color:var(--ok);border-color:var(--ok);background:var(--ok-bg)}
+.img-card .fl.share{color:var(--warn);border-color:var(--gold-soft);background:var(--warn-bg)}
+.img-card .acts{display:flex;gap:8px}
+.img-card .acts .mini{flex:1;text-align:center}
+.img-empty{padding:44px;text-align:center;color:var(--muted);font-size:13px}
+
 @media(max-width:900px){
   .ed-body{grid-template-columns:1fr;overflow:auto}
   .preview-pane{border-top:1px solid var(--line)}
@@ -174,6 +200,8 @@ td.name .sub{display:block;color:var(--muted);font-size:11px;margin-top:2px;over
   .row,.row3{grid-template-columns:1fr}
   .wrap{padding:16px}
   header.top{padding:12px 16px}
+  .img-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+  .tabs button{padding:11px 14px}
 }
 </style>
 </head>
@@ -206,6 +234,11 @@ td.name .sub{display:block;color:var(--muted);font-size:11px;margin-top:2px;over
     <button class="link-btn" id="logoutBtn">退出登录</button>
   </header>
   <div class="wrap">
+    <div class="tabs">
+      <button data-view="products" class="cur">📦 产品管理</button>
+      <button data-view="images">🖼 页面图片</button>
+    </div>
+    <div id="viewProducts">
     <div class="toolbar">
       <div class="search">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
@@ -231,6 +264,24 @@ td.name .sub{display:block;color:var(--muted);font-size:11px;margin-top:2px;over
       </table>
     </div>
     <div class="pager" id="pager"></div>
+    </div><!-- /viewProducts -->
+
+    <div id="viewImages" hidden>
+      <div class="img-intro">
+        这里是<b>产品册以外</b>的网站配图：首页各区块、工厂车间、关于我们、固定木作、资质证书、博客封面等。<br>
+        点<b>「替换图片」</b>选一张新图，会<b>直接覆盖原文件</b>，全站用到这张图的地方同步更新；原图会自动留一份备份，随时可以<b>「恢复原图」</b>。<br>
+        建议新图<b>比例和原图接近</b>（横图换横图、竖图换竖图），避免页面排版变形。图片约 1–2 分钟后生效。
+      </div>
+      <div class="toolbar">
+        <div class="search">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4-4"/></svg>
+          <input id="imgSearch" placeholder="搜索位置名称或图片路径…">
+        </div>
+        <select id="imgPageFilter"><option value="">全部页面</option></select>
+        <button class="btn ghost" id="imgRefresh">刷新列表</button>
+      </div>
+      <div id="imgGroups"></div>
+    </div>
   </div>
 </div>
 
@@ -275,6 +326,8 @@ td.name .sub{display:block;color:var(--muted);font-size:11px;margin-top:2px;over
 var API='https://api.github.com';
 var REPO='xiaowenjin1018-collab/yd-website';
 var FILE='content/products.json';
+var IMG_FILE='content/site-images.json';
+var BAK_DIR='refs/_backup';
 var BRANCH='main';
 var SITE='https://youdesignart.com/';
 var TOKEN_KEY='yd_studio_token_v1';
@@ -282,7 +335,8 @@ var CATS=['Seating','Tables','Storage','Bedroom','Bath','Objects','Lighting'];
 var PAGE_SIZE=20;
 
 /* ---------------- 状态 ---------------- */
-var S={token:'',products:[],sha:'',baseline:'',filter:'',cat:'',gal:'',page:1,pv:'detail',edit:null,dirty:false};
+var S={token:'',products:[],sha:'',baseline:'',filter:'',cat:'',gal:'',page:1,pv:'detail',edit:null,dirty:false,
+  view:'products',imgs:[],imgSha:'',imgFilter:'',imgPage:''};
 
 /* ---------------- 工具 ---------------- */
 function $(id){return document.getElementById(id)}
@@ -337,6 +391,71 @@ function uploadImage(file){
     rd.readAsDataURL(file);
   });
 }
+function readFileB64(path){
+  return gh('/repos/'+REPO+'/contents/'+path+'?ref='+BRANCH).then(function(d){
+    if(typeof d.content!=='string')throw new Error('无法读取文件');
+    return {content:d.content.replace(/\s/g,''),sha:d.sha};
+  });
+}
+function loadImages(){
+  return gh('/repos/'+REPO+'/contents/'+IMG_FILE+'?ref='+BRANCH).then(function(d){
+    if(typeof d.content!=='string')throw new Error('页面图片清单读取失败');
+    var obj=JSON.parse(b64utf8(d.content));
+    if(!obj||!Array.isArray(obj.images))throw new Error('页面图片清单格式异常');
+    S.imgs=obj.images;S.imgSha=d.sha;return obj.images.length;
+  });
+}
+function commitImages(msg){
+  var obj={version:1,images:S.imgs};
+  return gh('/repos/'+REPO+'/contents/'+IMG_FILE,{method:'PUT',body:{
+    message:msg||'页面图片清单更新（'+new Date().toLocaleString('zh-CN')+'）',
+    content:utf8b64(JSON.stringify(obj,null,1)),sha:S.imgSha,branch:BRANCH
+  }}).then(function(d){S.imgSha=d.content.sha;return d});
+}
+// 覆盖图片：先备份原文件，再把新图写到原路径；最后更新清单状态。
+function replaceImage(item,file){
+  var target=item.path;
+  var safe=target.replace(/^refs\//,'').replace(/[^\w.\-]/g,'_');
+  var bakPath=BAK_DIR+'/'+safe;
+  return new Promise(function(res,rej){
+    var rd=new FileReader();
+    rd.onerror=function(){rej(new Error('读取图片失败'))};
+    rd.onload=function(){
+      var b64=String(rd.result).split(',')[1];
+      // 1) 备份原图（若备份已存在则跳过，保留最初的原图）
+      readFileB64(target).catch(function(){return null}).then(function(orig){
+        return readFileB64(bakPath).then(function(){return orig}).catch(function(){
+          if(!orig)return null;
+          return gh('/repos/'+REPO+'/contents/'+bakPath,{method:'PUT',body:{
+            message:'备份原图 '+target,content:orig.content,branch:BRANCH
+          }});
+        });
+      }).then(function(){
+        // 2) 覆盖原路径
+        return gh('/repos/'+REPO+'/contents/'+target,{method:'PUT',body:{
+          message:'替换页面图片 '+target,content:b64,branch:BRANCH
+        }});
+      }).then(function(){
+        // 3) 标记已替换
+        item.replaced=true;item.backup=bakPath;
+        return commitImages('页面图片已替换 '+target);
+      }).then(function(){res()}).catch(rej);
+    };
+    rd.readAsDataURL(file);
+  });
+}
+function restoreImage(item){
+  var target=item.path;
+  var bakPath=item.backup||(BAK_DIR+'/'+target.replace(/^refs\//,'').replace(/[^\w.\-]/g,'_'));
+  return readFileB64(bakPath).then(function(bak){
+    return gh('/repos/'+REPO+'/contents/'+target,{method:'PUT',body:{
+      message:'恢复原图 '+target,content:bak.content,branch:BRANCH
+    }});
+  }).then(function(){
+    item.replaced=false;
+    return commitImages('页面图片已恢复 '+target);
+  });
+}
 
 /* ---------------- 登录 ---------------- */
 function doLogin(){
@@ -347,6 +466,8 @@ function doLogin(){
   $('loginBtn').disabled=true;$('loginBtn').textContent='正在验证…';
   loadFile().then(function(n){
     try{localStorage.setItem(TOKEN_KEY,token)}catch(e){}
+    return loadImages().then(function(){return n}).catch(function(){return n});
+  }).then(function(n){
     enterApp();
     toast('已加载 '+n+' 件产品');
   }).catch(function(e){
@@ -366,8 +487,9 @@ function enterApp(){
 }
 function logout(){
   try{localStorage.removeItem(TOKEN_KEY)}catch(e){}
-  S.token='';S.products=[];S.baseline='';
+  S.token='';S.products=[];S.baseline='';S.imgs=[];S.imgSha='';S.view='products';
   $('app').hidden=true;$('login').hidden=false;$('editor').hidden=true;
+  switchView('products');
   $('tk').value='';$('loginBtn').disabled=false;$('loginBtn').textContent='进入管理台';
 }
 
@@ -432,6 +554,64 @@ function render(){
   var from=Math.max(1,S.page-2),to=Math.min(pages,from+4);from=Math.max(1,to-4);
   for(var k=from;k<=to;k++)pb(String(k),k,false,k===S.page);
   pb('›',S.page+1,S.page>=pages,false);
+}
+
+/* ---------------- 页面图片 ---------------- */
+function imgFiltered(){
+  var q=(S.imgFilter||'').trim().toLowerCase();
+  return S.imgs.filter(function(it){
+    if(S.imgPage){var ok=false;(it.pages||[]).forEach(function(p){if(p.indexOf(S.imgPage)>=0)ok=true});if(!ok)return false}
+    if(q){var t=(it.label+' '+it.path).toLowerCase();if(t.indexOf(q)<0)return false}
+    return true;
+  });
+}
+function renderImages(){
+  // 页面筛选下拉
+  var sel=$('imgPageFilter');
+  if(sel.options.length<=1){
+    var pages=[];S.imgs.forEach(function(it){(it.pages||[]).forEach(function(p){if(pages.indexOf(p)<0)pages.push(p)})});
+    pages.sort();pages.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p;sel.appendChild(o)});
+  }
+  var list=imgFiltered();
+  var host=$('imgGroups');host.innerHTML='';
+  if(!list.length){host.innerHTML='<div class="img-empty">没有匹配的图片</div>';return}
+  // 按首个页面分组
+  var groups={};
+  list.forEach(function(it){var g=(it.pages&&it.pages[0])||'其他';(groups[g]=groups[g]||[]).push(it)});
+  Object.keys(groups).forEach(function(g){
+    var box=document.createElement('div');box.className='img-group';
+    var h=document.createElement('h3');h.innerHTML=esc(g)+' <span class="cnt">'+groups[g].length+' 张</span>';
+    box.appendChild(h);
+    var grid=document.createElement('div');grid.className='img-grid';
+    groups[g].forEach(function(it){
+      var card=document.createElement('div');card.className='img-card';
+      var stamp=it.replaced?('&t='+Date.now()):'';
+      var flags='';
+      if(it.replaced)flags+='<span class="fl chg">✓ 已替换</span>';
+      if(it.alsoInProducts)flags+='<span class="fl share">产品页共用</span>';
+      card.innerHTML='<img class="shot" src="'+esc(imgUrl(it.path)+stamp)+'" alt="">'+
+        '<div class="info"><div class="lab">'+esc(it.label)+'</div>'+
+        '<div class="pth">'+esc(it.path)+'</div>'+
+        '<div class="flags">'+flags+'</div>'+
+        '<div class="acts"><button class="mini" data-rep="'+esc(it.id)+'">替换图片</button>'+
+        (it.replaced?'<button class="mini danger" data-res="'+esc(it.id)+'">恢复原图</button>':'')+'</div></div>';
+      grid.appendChild(card);
+    });
+    box.appendChild(grid);host.appendChild(box);
+  });
+}
+function findImg(id){for(var i=0;i<S.imgs.length;i++)if(S.imgs[i].id===id)return S.imgs[i];return null}
+function switchView(v){
+  S.view=v;
+  document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('cur',b.getAttribute('data-view')===v)});
+  $('viewProducts').hidden=(v!=='products');
+  $('viewImages').hidden=(v!=='images');
+  if(v==='images'){if(!S.imgs.length){busy(true,'正在读取页面图片…');loadImages().then(function(n){busy(false);renderImages();toast('已加载 '+n+' 张页面图片')}).catch(function(e){busy(false);toast('读取失败：'+e.message,true)})}else renderImages()}
+}
+function pickImageFile(cb){
+  var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  inp.onchange=function(){if(inp.files[0])cb(inp.files[0])};
+  inp.click();
 }
 
 /* ---------------- 编辑器 ---------------- */
@@ -664,6 +844,28 @@ function saveAll(afterMsg){
 }
 
 /* ---------------- 事件绑定 ---------------- */
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){switchView(b.getAttribute('data-view'))}});
+$('imgSearch').addEventListener('input',function(){S.imgFilter=this.value;renderImages()});
+$('imgPageFilter').addEventListener('change',function(){S.imgPage=this.value;renderImages()});
+$('imgRefresh').onclick=function(){
+  busy(true,'正在刷新…');loadImages().then(function(){busy(false);renderImages();toast('列表已刷新')}).catch(function(e){busy(false);toast(e.message,true)});
+};
+$('imgGroups').addEventListener('click',function(e){
+  var rep=e.target.closest('button[data-rep]'),res=e.target.closest('button[data-res]');
+  if(rep){
+    var it=findImg(rep.getAttribute('data-rep'));if(!it)return;
+    pickImageFile(function(file){
+      if(!confirm('确定用「'+file.name+'」替换这张图吗？\n\n'+it.label+'\n'+it.path+'\n\n原图会自动备份，之后可恢复。'))return;
+      busy(true,'正在替换图片…','上传新图并备份原图，约几秒');
+      replaceImage(it,file).then(function(){busy(false);renderImages();toast('替换成功，约 1–2 分钟后生效')}).catch(function(err){busy(false);toast('替换失败：'+err.message,true)});
+    });
+  }else if(res){
+    var it2=findImg(res.getAttribute('data-res'));if(!it2)return;
+    if(!confirm('确定恢复这张图的原图吗？\n\n'+it2.label+'\n\n当前替换后的图片会被覆盖。'))return;
+    busy(true,'正在恢复原图…');
+    restoreImage(it2).then(function(){busy(false);renderImages();toast('已恢复原图，约 1–2 分钟后生效')}).catch(function(err){busy(false);toast('恢复失败：'+err.message,true)});
+  }
+});
 $('loginBtn').onclick=doLogin;
 $('tk').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))doLogin()});
 $('logoutBtn').onclick=function(){if(confirm('退出登录？本机保存的令牌将被清除。'))logout()};
@@ -691,7 +893,9 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('editor'
 /* ---------------- 启动 ---------------- */
 var saved='';try{saved=localStorage.getItem(TOKEN_KEY)||''}catch(e){}
 if(saved){$('tk').value=saved;S.token=saved;
-  loadFile().then(function(n){enterApp();toast('已自动登录，加载 '+n+' 件产品')})
+  loadFile().then(function(n){
+    return loadImages().then(function(){return n}).catch(function(){return n});
+  }).then(function(n){enterApp();toast('已自动登录，加载 '+n+' 件产品')})
     .catch(function(){S.token='';try{localStorage.removeItem(TOKEN_KEY)}catch(e){};$('loginErr').hidden=false;$('loginErr').textContent='上次的令牌已失效，请重新粘贴。'});
 }
 })();
