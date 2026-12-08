@@ -189,9 +189,25 @@ td.name .sub{display:block;color:var(--muted);font-size:11px;margin-top:2px;over
 .img-card .fl{font-size:10px;padding:2px 7px;border:1px solid var(--line);color:var(--muted)}
 .img-card .fl.chg{color:var(--ok);border-color:var(--ok);background:var(--ok-bg)}
 .img-card .fl.share{color:var(--warn);border-color:var(--gold-soft);background:var(--warn-bg)}
-.img-card .acts{display:flex;gap:8px}
-.img-card .acts .mini{flex:1;text-align:center}
+.img-card .acts{display:flex;gap:6px;flex-wrap:wrap}
+.img-card .acts .mini{flex:1;text-align:center;min-width:56px}
+.img-card .mini.danger{color:#b4432a;border-color:#d8a99c}
+.img-card .meta-line{font-size:11px;color:var(--muted);line-height:1.5;margin-bottom:2px}
+.img-group-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:12px 14px;background:var(--panel);border:1px solid var(--line);margin-bottom:10px}
+.img-group-head h3{font:500 15px/1.3 Georgia,serif;margin:0;flex:1}
+.img-group-head .ro{font-size:10px;padding:3px 8px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
+.img-group-head .rw{font-size:10px;padding:3px 8px;border:1px solid var(--ok);color:var(--ok);background:var(--ok-bg)}
+.img-group-actions{display:flex;gap:8px;flex-wrap:wrap;margin:-4px 0 12px}
+.img-card .ord{display:flex;flex-direction:column;gap:2px}
+.img-card .ord button{padding:1px 6px;font-size:11px;line-height:1.2}
+.img-edit-row{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)}
+.img-edit-row label{display:block;font-size:10px;color:var(--muted);margin:6px 0 3px;letter-spacing:.04em}
+.img-edit-row input,.img-edit-row textarea{width:100%;font:12px/1.4 var(--sans);padding:6px 8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);box-sizing:border-box}
+.img-edit-row textarea{resize:vertical;min-height:44px}
 .img-empty{padding:44px;text-align:center;color:var(--muted);font-size:13px}
+.dirty-bar{position:sticky;bottom:0;background:#24241f;color:#fff;padding:11px 16px;display:flex;align-items:center;gap:12px;margin-top:16px;font-size:12px;z-index:5}
+.dirty-bar .spacer{flex:1}
+.dirty-bar button{cursor:pointer;border:0;background:#c9a961;color:#1a1a16;padding:8px 18px;font:600 12px var(--sans);letter-spacing:.03em}
 
 @media(max-width:900px){
   .ed-body{grid-template-columns:1fr;overflow:auto}
@@ -268,9 +284,10 @@ td.name .sub{display:block;color:var(--muted);font-size:11px;margin-top:2px;over
 
     <div id="viewImages" hidden>
       <div class="img-intro">
-        这里是<b>产品册以外</b>的网站配图：首页各区块、工厂车间、关于我们、固定木作、资质证书、博客封面等。<br>
-        点<b>「替换图片」</b>选一张新图，会<b>直接覆盖原文件</b>，全站用到这张图的地方同步更新；原图会自动留一份备份，随时可以<b>「恢复原图」</b>。<br>
-        建议新图<b>比例和原图接近</b>（横图换横图、竖图换竖图），避免页面排版变形。图片约 1–2 分钟后生效。
+        这里是<b>产品册以外</b>的网站配图：首页各区块、工厂车间、关于我们、固定木作、资质证书、博客封面等，按<b>页面区块分组</b>管理。<br>
+        <b>可编辑的组</b>（标「可增删」）：点「＋ 添加图片」加卡片、在卡片里改<b>标题/说明/图片</b>、用 ↑↓ <b>排序</b>、点「删除」移除。<br>
+        <b>单图组</b>（标「仅换图」）：只能替换那一张主图，不改结构。所有<b>改动先暂存</b>，点下方<b>「保存并发布」</b>才生效（约 1–2 分钟）。<br>
+        建议新图<b>比例和原图接近</b>（横图换横图、竖图换竖图），避免排版变形。
       </div>
       <div class="toolbar">
         <div class="search">
@@ -281,6 +298,10 @@ td.name .sub{display:block;color:var(--muted);font-size:11px;margin-top:2px;over
         <button class="btn ghost" id="imgRefresh">刷新列表</button>
       </div>
       <div id="imgGroups"></div>
+      <div class="dirty-bar" id="imgDirtyBar" hidden>
+        <span id="imgDirtyMsg">有未发布的更改</span><span class="spacer"></span>
+        <button id="imgPublishBtn">保存并发布</button>
+      </div>
     </div>
   </div>
 </div>
@@ -336,7 +357,7 @@ var PAGE_SIZE=20;
 
 /* ---------------- 状态 ---------------- */
 var S={token:'',products:[],sha:'',baseline:'',filter:'',cat:'',gal:'',page:1,pv:'detail',edit:null,dirty:false,
-  view:'products',imgs:[],imgSha:'',imgFilter:'',imgPage:''};
+  view:'products',imgs:[],imgSha:'',imgFilter:'',imgPage:'',imgDirty:false,imgExpand:{}};
 
 /* ---------------- 工具 ---------------- */
 function $(id){return document.getElementById(id)}
@@ -401,61 +422,26 @@ function loadImages(){
   return gh('/repos/'+REPO+'/contents/'+IMG_FILE+'?ref='+BRANCH).then(function(d){
     if(typeof d.content!=='string')throw new Error('页面图片清单读取失败');
     var obj=JSON.parse(b64utf8(d.content));
-    if(!obj||!Array.isArray(obj.images))throw new Error('页面图片清单格式异常');
-    S.imgs=obj.images;S.imgSha=d.sha;return obj.images.length;
+    if(!obj||!Array.isArray(obj.groups))throw new Error('页面图片清单格式异常');
+    S.imgs=obj.groups;S.imgSha=d.sha;S.imgDirty=false;return obj.groups.length;
   });
 }
 function commitImages(msg){
-  var obj={version:1,images:S.imgs};
+  var obj={version:2,groups:S.imgs};
   return gh('/repos/'+REPO+'/contents/'+IMG_FILE,{method:'PUT',body:{
-    message:msg||'页面图片清单更新（'+new Date().toLocaleString('zh-CN')+'）',
+    message:msg||'页面图片更新（'+new Date().toLocaleString('zh-CN')+'）',
     content:utf8b64(JSON.stringify(obj,null,1)),sha:S.imgSha,branch:BRANCH
-  }}).then(function(d){S.imgSha=d.content.sha;return d});
+  }}).then(function(d){S.imgSha=d.content.sha;S.imgDirty=false;return d});
 }
-// 覆盖图片：先备份原文件，再把新图写到原路径；最后更新清单状态。
-function replaceImage(item,file){
-  var target=item.path;
-  var safe=target.replace(/^refs\//,'').replace(/[^\w.\-]/g,'_');
-  var bakPath=BAK_DIR+'/'+safe;
-  return new Promise(function(res,rej){
-    var rd=new FileReader();
-    rd.onerror=function(){rej(new Error('读取图片失败'))};
-    rd.onload=function(){
-      var b64=String(rd.result).split(',')[1];
-      // 1) 备份原图（若备份已存在则跳过，保留最初的原图）
-      readFileB64(target).catch(function(){return null}).then(function(orig){
-        return readFileB64(bakPath).then(function(){return orig}).catch(function(){
-          if(!orig)return null;
-          return gh('/repos/'+REPO+'/contents/'+bakPath,{method:'PUT',body:{
-            message:'备份原图 '+target,content:orig.content,branch:BRANCH
-          }});
-        });
-      }).then(function(){
-        // 2) 覆盖原路径
-        return gh('/repos/'+REPO+'/contents/'+target,{method:'PUT',body:{
-          message:'替换页面图片 '+target,content:b64,branch:BRANCH
-        }});
-      }).then(function(){
-        // 3) 标记已替换
-        item.replaced=true;item.backup=bakPath;
-        return commitImages('页面图片已替换 '+target);
-      }).then(function(){res()}).catch(rej);
-    };
-    rd.readAsDataURL(file);
-  });
+// 新架构：图片作为独立文件上传到 refs/，配置里的 img 指向新路径；
+// 前台按配置渲染，所以上传后暂存、点“保存并发布”写回配置才生效。
+function markImgDirty(){
+  S.imgDirty=true;
+  $('imgDirtyBar').hidden=false;
+  $('imgDirtyMsg').textContent='有 '+imgDirtyCount()+' 处未发布的更改（分组配置）';
 }
-function restoreImage(item){
-  var target=item.path;
-  var bakPath=item.backup||(BAK_DIR+'/'+target.replace(/^refs\//,'').replace(/[^\w.\-]/g,'_'));
-  return readFileB64(bakPath).then(function(bak){
-    return gh('/repos/'+REPO+'/contents/'+target,{method:'PUT',body:{
-      message:'恢复原图 '+target,content:bak.content,branch:BRANCH
-    }});
-  }).then(function(){
-    item.replaced=false;
-    return commitImages('页面图片已恢复 '+target);
-  });
-}
+function imgDirtyCount(){var n=0;S.imgs.forEach(function(g){(g.items||[]).forEach(function(it){if(it._new||it._changed)n++})});return n}
+function findGroup(id){for(var i=0;i<S.imgs.length;i++)if(S.imgs[i].id===id)return S.imgs[i];return null}
 
 /* ---------------- 登录 ---------------- */
 function doLogin(){
@@ -559,54 +545,74 @@ function render(){
 /* ---------------- 页面图片 ---------------- */
 function imgFiltered(){
   var q=(S.imgFilter||'').trim().toLowerCase();
-  return S.imgs.filter(function(it){
-    if(S.imgPage){var ok=false;(it.pages||[]).forEach(function(p){if(p.indexOf(S.imgPage)>=0)ok=true});if(!ok)return false}
-    if(q){var t=(it.label+' '+it.path).toLowerCase();if(t.indexOf(q)<0)return false}
+  return S.imgs.filter(function(g){
+    if(S.imgPage&&g.page!==S.imgPage)return false;
+    if(q){
+      var t=(g.label+' '+g.page+' '+g.id).toLowerCase();
+      var hit=t.indexOf(q)>=0;
+      if(!hit&&(g.items||[]).some(function(it){return (it.title||it.alt||it.img||'').toLowerCase().indexOf(q)>=0}))hit=true;
+      if(!hit)return false;
+    }
     return true;
   });
 }
 function renderImages(){
-  // 页面筛选下拉
+  // 页面筛选下拉（从分组的 page 生成）
   var sel=$('imgPageFilter');
   if(sel.options.length<=1){
-    var pages=[];S.imgs.forEach(function(it){(it.pages||[]).forEach(function(p){if(pages.indexOf(p)<0)pages.push(p)})});
+    var pages=[];S.imgs.forEach(function(g){if(g.page&&pages.indexOf(g.page)<0)pages.push(g.page)});
     pages.sort();pages.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p;sel.appendChild(o)});
   }
   var list=imgFiltered();
   var host=$('imgGroups');host.innerHTML='';
-  if(!list.length){host.innerHTML='<div class="img-empty">没有匹配的图片</div>';return}
-  // 按首个页面分组
-  var groups={};
-  list.forEach(function(it){var g=(it.pages&&it.pages[0])||'其他';(groups[g]=groups[g]||[]).push(it)});
-  Object.keys(groups).forEach(function(g){
+  if(!list.length){host.innerHTML='<div class="img-empty">没有匹配的图片区块</div>';return}
+  list.forEach(function(g){
+    var editable=g.editable===true;
+    var open=S.imgExpand[g.id]!==false;
     var box=document.createElement('div');box.className='img-group';
-    var h=document.createElement('h3');h.innerHTML=esc(g)+' <span class="cnt">'+groups[g].length+' 张</span>';
-    box.appendChild(h);
+    var head=document.createElement('div');head.className='img-group-head';
+    head.innerHTML='<h3>'+esc(g.label)+'</h3>'+
+      '<span class="cnt">'+esc(g.page)+' · '+(g.items||[]).length+' 张</span>'+
+      '<span class="'+(editable?'rw':'ro')+'">'+(editable?'可增删':'仅换图')+'</span>'+
+      '<button class="mini" data-toggle="'+esc(g.id)+'">'+(open?'收起 ▲':'展开 ▼')+'</button>';
+    box.appendChild(head);
+    if(!open){host.appendChild(box);return}
+    var acts=document.createElement('div');acts.className='img-group-actions';
+    if(editable)acts.innerHTML='<button class="mini" data-add="'+esc(g.id)+'">＋ 添加图片</button>';
+    box.appendChild(acts);
     var grid=document.createElement('div');grid.className='img-grid';
-    groups[g].forEach(function(it){
+    (g.items||[]).forEach(function(it,i){
       var card=document.createElement('div');card.className='img-card';
-      var stamp=it.replaced?('&t='+Date.now()):'';
-      var flags='';
-      if(it.replaced)flags+='<span class="fl chg">✓ 已替换</span>';
-      if(it.alsoInProducts)flags+='<span class="fl share">产品页共用</span>';
-      card.innerHTML='<img class="shot" src="'+esc(imgUrl(it.path)+stamp)+'" alt="">'+
-        '<div class="info"><div class="lab">'+esc(it.label)+'</div>'+
-        '<div class="pth">'+esc(it.path)+'</div>'+
-        '<div class="flags">'+flags+'</div>'+
-        '<div class="acts"><button class="mini" data-rep="'+esc(it.id)+'">替换图片</button>'+
-        (it.replaced?'<button class="mini danger" data-res="'+esc(it.id)+'">恢复原图</button>':'')+'</div></div>';
+      var changed=it._new||it._changed?'<span class="fl chg">新</span>':'';
+      var metaBits=[];
+      if(it.title)metaBits.push(esc(it.title));
+      else if(it.alt)metaBits.push(esc(it.alt));
+      if(it.meta)metaBits.push(esc(it.meta));
+      var orderBtns=editable?'<div class="ord"><button data-up="'+esc(g.id)+':'+i+'" '+(i===0?'disabled':'')+'>↑</button><button data-dn="'+esc(g.id)+':'+i+'" '+(i===(g.items.length-1)?'disabled':'')+'>↓</button></div>':'';
+      var editFields=editable?
+        '<div class="img-edit-row">'+
+          '<label>标题 / 名称</label><input data-f="title" data-k="'+esc(g.id)+':'+i+'" value="'+esc(it.title||'')+'" placeholder="显示在卡片上的标题">'+
+          (g.type==='app'||g.type==='bt'||g.type==='blogcard'?'<label>分类 / 编号</label><input data-f="meta" data-k="'+esc(g.id)+':'+i+'" value="'+esc(it.meta||'')+'" placeholder="如 01 / Residential">':'')+
+          '<label>说明文字</label><textarea data-f="desc" data-k="'+esc(g.id)+':'+i+'" placeholder="卡片描述">'+(esc(it.desc||''))+'</textarea>'+
+          ((g.type==='app'||g.type==='bt'||g.type==='blogcard')?'<label>点击链接</label><input data-f="link" data-k="'+esc(g.id)+':'+i+'" value="'+esc(it.link||'')+'" placeholder="如 blog-post.html?id=a1">':'')+
+        '</div>':'';
+      card.innerHTML='<img class="shot" src="'+esc(imgUrl(it.img))+'" alt="">'+
+        '<div class="info"><div class="meta-line">'+(metaBits.join(' · ')||'（未命名）')+' '+changed+'</div>'+
+        '<div class="pth">'+esc(it.img)+'</div>'+
+        '<div class="acts">'+orderBtns+'<button class="mini" data-rep="'+esc(g.id)+':'+i+'">替换图</button>'+
+        (editable?'<button class="mini danger" data-del="'+esc(g.id)+':'+i+'">删除</button>':'')+'</div>'+
+        editFields+'</div>';
       grid.appendChild(card);
     });
     box.appendChild(grid);host.appendChild(box);
   });
 }
-function findImg(id){for(var i=0;i<S.imgs.length;i++)if(S.imgs[i].id===id)return S.imgs[i];return null}
 function switchView(v){
   S.view=v;
   document.querySelectorAll('.tabs button').forEach(function(b){b.classList.toggle('cur',b.getAttribute('data-view')===v)});
   $('viewProducts').hidden=(v!=='products');
   $('viewImages').hidden=(v!=='images');
-  if(v==='images'){if(!S.imgs.length){busy(true,'正在读取页面图片…');loadImages().then(function(n){busy(false);renderImages();toast('已加载 '+n+' 张页面图片')}).catch(function(e){busy(false);toast('读取失败：'+e.message,true)})}else renderImages()}
+  if(v==='images'){if(!S.imgs.length){busy(true,'正在读取页面图片…');loadImages().then(function(n){busy(false);renderImages();toast('已加载 '+n+' 个图片区块')}).catch(function(e){busy(false);toast('读取失败：'+e.message,true)})}else renderImages()}
 }
 function pickImageFile(cb){
   var inp=document.createElement('input');inp.type='file';inp.accept='image/*';
@@ -850,22 +856,68 @@ $('imgPageFilter').addEventListener('change',function(){S.imgPage=this.value;ren
 $('imgRefresh').onclick=function(){
   busy(true,'正在刷新…');loadImages().then(function(){busy(false);renderImages();toast('列表已刷新')}).catch(function(e){busy(false);toast(e.message,true)});
 };
+function parseKey(k){var p=k.split(':');return {g:p[0],i:Number(p[1])}}
 $('imgGroups').addEventListener('click',function(e){
-  var rep=e.target.closest('button[data-rep]'),res=e.target.closest('button[data-res]');
+  var t=e.target;
+  var tog=t.closest('button[data-toggle]');
+  if(tog){var gid=tog.getAttribute('data-toggle');S.imgExpand[gid]=(S.imgExpand[gid]===false);renderImages();return}
+  var add=t.closest('button[data-add]');
+  if(add){
+    var g=findGroup(add.getAttribute('data-add'));if(!g)return;
+    var blank={img:'refs/ud_placeholder.jpg',alt:'新图片',title:'新图片',desc:'',meta:'',link:''};
+    g.items.push(blank);blank._new=true;markImgDirty();renderImages();
+    toast('已添加一项，请替换图片并填写标题');return;
+  }
+  var rep=t.closest('button[data-rep]');
   if(rep){
-    var it=findImg(rep.getAttribute('data-rep'));if(!it)return;
+    var k=parseKey(rep.getAttribute('data-rep')),gg=findGroup(k.g);if(!gg)return;
+    var item=gg.items[k.i];
     pickImageFile(function(file){
-      if(!confirm('确定用「'+file.name+'」替换这张图吗？\n\n'+it.label+'\n'+it.path+'\n\n原图会自动备份，之后可恢复。'))return;
-      busy(true,'正在替换图片…','上传新图并备份原图，约几秒');
-      replaceImage(it,file).then(function(){busy(false);renderImages();toast('替换成功，约 1–2 分钟后生效')}).catch(function(err){busy(false);toast('替换失败：'+err.message,true)});
+      busy(true,'正在上传图片…','上传到仓库，约几秒');
+      uploadImage(file).then(function(path){
+        item.img=path;if(!item.alt||item.alt==='新图片')item.alt=file.name.replace(/\.[^.]+$/,'');
+        item._changed=true;markImgDirty();busy(false);renderImages();
+        toast('图片已替换，点「保存并发布」生效');
+      }).catch(function(err){busy(false);toast('上传失败：'+err.message,true)});
     });
-  }else if(res){
-    var it2=findImg(res.getAttribute('data-res'));if(!it2)return;
-    if(!confirm('确定恢复这张图的原图吗？\n\n'+it2.label+'\n\n当前替换后的图片会被覆盖。'))return;
-    busy(true,'正在恢复原图…');
-    restoreImage(it2).then(function(){busy(false);renderImages();toast('已恢复原图，约 1–2 分钟后生效')}).catch(function(err){busy(false);toast('恢复失败：'+err.message,true)});
+    return;
+  }
+  var del=t.closest('button[data-del]');
+  if(del){
+    var k2=parseKey(del.getAttribute('data-del')),g2=findGroup(k2.g);if(!g2)return;
+    if(!confirm('确定删除这张图片卡片吗？\n\n发布后该图片会从页面上移除。'))return;
+    g2.items.splice(k2.i,1);markImgDirty();renderImages();toast('已删除，点「保存并发布」生效');return;
+  }
+  var up=t.closest('button[data-up]'),dn=t.closest('button[data-dn]');
+  if(up||dn){
+    var key=parseKey((up||dn).getAttribute(up?'data-up':'data-dn')),g3=findGroup(key.g);if(!g3)return;
+    var j=key.i+(up?-1:1);if(j<0||j>=g3.items.length)return;
+    var tmp=g3.items[key.i];g3.items[key.i]=g3.items[j];g3.items[j]=tmp;
+    markImgDirty();renderImages();return;
   }
 });
+// 文字字段编辑：失焦或输入时写回配置并标脏
+$('imgGroups').addEventListener('input',function(e){
+  var el=e.target;if(!el.getAttribute||!el.getAttribute('data-f'))return;
+  var k=parseKey(el.getAttribute('data-k')),g=findGroup(k.g);if(!g||!g.items[k.i])return;
+  var f=el.getAttribute('data-f');
+  g.items[k.i][f]=el.value;g.items[k.i]._changed=true;markImgDirty();
+});
+$('imgPublishBtn').onclick=function(){
+  if(!S.imgDirty){toast('没有需要发布的更改');return}
+  // 清理内部标记字段后再写回
+  S.imgs.forEach(function(g){(g.items||[]).forEach(function(it){delete it._new;delete it._changed})});
+  busy(true,'正在发布图片更改…','写入配置，约几秒');
+  var snapshot=JSON.stringify(S.imgs);
+  commitImages('页面图片更新（'+new Date().toLocaleString('zh-CN')+'）').then(function(){
+    busy(false);markImgClean();renderImages();toast('已发布，约 1–2 分钟后生效');
+  }).catch(function(err){
+    // 回滚到发布前状态
+    S.imgs=JSON.parse(snapshot);S.imgDirty=true;busy(false);renderImages();
+    toast('发布失败：'+err.message,true);
+  });
+};
+function markImgClean(){S.imgDirty=false;$('imgDirtyBar').hidden=true}
 $('loginBtn').onclick=doLogin;
 $('tk').addEventListener('keydown',function(e){if(e.key==='Enter'&&(e.ctrlKey||e.metaKey))doLogin()});
 $('logoutBtn').onclick=function(){if(confirm('退出登录？本机保存的令牌将被清除。'))logout()};
