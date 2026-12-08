@@ -24,7 +24,7 @@
     --ease:cubic-bezier(.22,1,.36,1);--dur:500ms;--dur-hover:300ms;
   }
 #galleryStage *{box-sizing:border-box;margin:0;padding:0}
-#galleryStage #stage{position:relative;width:100%;height:100%;overflow:hidden;background:#deded9;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#galleryStage #stage{position:relative;width:100%;height:100%;overflow:hidden;background:#deded9;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
 #galleryStage #stage.drag{cursor:grabbing}
 #galleryStage #stage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block}
 #galleryStage /* B9 焦点环：可见、无障碍必需 */
@@ -166,11 +166,11 @@
 /* 手机端官网有 61px 底部报价栏：hint 与标题重复，隐藏；引导改左下单行，与右下 tabs 同排 */
 @media(max-width:900px){
   #galleryStage .hint{display:none}
-  .gallery-hero .scroll-cue{left:18px;right:auto;bottom:88px;transform:none;flex-direction:row;gap:6px;
-    font-size:9px;letter-spacing:.10em;padding:4px 0}
-  .gallery-hero .scroll-cue .arw{font-size:14px}
-  #galleryStage .tabs{right:16px;bottom:86px}
-  #galleryStage .progress{bottom:74px;left:18px;right:18px}
+  .gallery-hero .scroll-cue{left:18px;right:auto;bottom:118px;transform:none;flex-direction:row;gap:6px;
+    font-size:10px;letter-spacing:.10em;padding:6px 0}
+  .gallery-hero .scroll-cue .arw{font-size:15px}
+  #galleryStage .tabs{right:16px;bottom:118px}
+  #galleryStage .progress{bottom:104px;left:18px;right:18px}
 }
 
 /* ===== 导航栏三态：沉浸 / 展开 / 常驻 ===== */
