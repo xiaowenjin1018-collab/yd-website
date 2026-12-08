@@ -670,7 +670,7 @@ function buildRibs(){
     g.setAttribute('position',new THREE.Float32BufferAttribute(pos,3));
     g.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
     g.setIndex(idx);
-    group.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xbcb298,
+    group.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:0xc9b98f, /* 淡香槟金：客户要求拱线稍偏金、很淡；旧色 0xbcb298 */
       side:THREE.DoubleSide,fog:true,polygonOffset:true,
       polygonOffsetFactor:-2,polygonOffsetUnits:-2})));
   }
