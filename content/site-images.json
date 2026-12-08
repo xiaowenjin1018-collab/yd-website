@@ -1,0 +1,376 @@
+{
+ "version": 1,
+ "images": [
+  {
+   "id": "img01",
+   "label": "首页/木作 · Imperfectio S 品类卡图",
+   "path": "refs/cat_173644952.jpg",
+   "pages": [
+    "首页",
+    "固定木作"
+   ],
+   "alsoInProducts": true,
+   "replaced": false
+  },
+  {
+   "id": "img02",
+   "label": "首页 · Angra Black 品类卡图",
+   "path": "refs/cat_173625705.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": true,
+   "replaced": false
+  },
+  {
+   "id": "img03",
+   "label": "首页 · Fortuna 单椅",
+   "path": "refs/173638780.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": true,
+   "replaced": false
+  },
+  {
+   "id": "img04",
+   "label": "首页 · Heritage 品类卡图",
+   "path": "refs/cat_173644790.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": true,
+   "replaced": false
+  },
+  {
+   "id": "img05",
+   "label": "首页 · Mechanical Luxury 酒柜",
+   "path": "refs/wine-mechanical-crop.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": true,
+   "replaced": false
+  },
+  {
+   "id": "img06",
+   "label": "首页 · Future Bloom 酒柜",
+   "path": "refs/wine-future-crop.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": true,
+   "replaced": false
+  },
+  {
+   "id": "img07",
+   "label": "首页 · 定制座椅场景",
+   "path": "refs/joinery-scene-ai.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img08",
+   "label": "首页 · 金色环形酒柜 主视觉",
+   "path": "refs/wine-hero-clean.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": true,
+   "replaced": false
+  },
+  {
+   "id": "img09",
+   "label": "首页/木作 · 深色凹槽护墙板",
+   "path": "refs/joinery-feature-ai.jpg",
+   "pages": [
+    "首页",
+    "固定木作"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img10",
+   "label": "首页 · 手工金箔叠层工艺",
+   "path": "refs/173669785.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": true,
+   "replaced": false
+  },
+  {
+   "id": "img11",
+   "label": "首页 · 天然大理石鎏金边细节",
+   "path": "refs/173674059.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": true,
+   "replaced": false
+  },
+  {
+   "id": "img12",
+   "label": "首页/关于 · 木工车间",
+   "path": "refs/factory-33308282.jpg",
+   "pages": [
+    "首页",
+    "关于我们"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img13",
+   "label": "首页/关于 · 手工涂装车间",
+   "path": "refs/factory-33308284.jpg",
+   "pages": [
+    "首页",
+    "关于我们"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img14",
+   "label": "首页 · 金箔雕刻椅细节",
+   "path": "refs/173635187.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": true,
+   "replaced": false
+  },
+  {
+   "id": "img15",
+   "label": "首页 · 黑天然石材配金边细节",
+   "path": "refs/173666943.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": true,
+   "replaced": false
+  },
+  {
+   "id": "img16",
+   "label": "首页 · 祖母绿丝绒面料细节",
+   "path": "refs/173644843.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img17",
+   "label": "首页 · 手绘青花瓷凳",
+   "path": "refs/173644790.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img18",
+   "label": "首页/关于/木作 · 软包车间",
+   "path": "refs/factory-33308281.jpg",
+   "pages": [
+    "首页",
+    "关于我们",
+    "固定木作"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img19",
+   "label": "首页/详情 · 雕塑感座椅场景",
+   "path": "refs/173644952.jpg",
+   "pages": [
+    "首页",
+    "产品详情"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img20",
+   "label": "首页 · 酒店餐厅陈设",
+   "path": "refs/173638624.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img21",
+   "label": "首页 · N°11 吧椅",
+   "path": "refs/173653154.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": true,
+   "replaced": false
+  },
+  {
+   "id": "img22",
+   "label": "首页/博客 · 餐桌材质专题图",
+   "path": "refs/173631957.jpg",
+   "pages": [
+    "首页",
+    "博客列表"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img23",
+   "label": "首页/博客 · 玄关桌专题图",
+   "path": "refs/173638816.jpg",
+   "pages": [
+    "首页",
+    "博客列表"
+   ],
+   "alsoInProducts": true,
+   "replaced": false
+  },
+  {
+   "id": "img24",
+   "label": "首页 · 雕塑感镀金休闲椅 主视觉",
+   "path": "refs/173625705.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img25",
+   "label": "首页 · 米色定制沙发",
+   "path": "refs/173652654.jpg",
+   "pages": [
+    "首页"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img26",
+   "label": "关于/木作 · 手工饰面柜",
+   "path": "refs/173631641.jpg",
+   "pages": [
+    "关于我们",
+    "固定木作"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img27",
+   "label": "关于我们 · 车间图 3",
+   "path": "refs/factory-33308283.jpg",
+   "pages": [
+    "关于我们"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img28",
+   "label": "关于我们 · 车间图 5",
+   "path": "refs/factory-33308285.jpg",
+   "pages": [
+    "关于我们"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img29",
+   "label": "关于我们 · 车间图 6",
+   "path": "refs/factory-33308286.jpg",
+   "pages": [
+    "关于我们"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img30",
+   "label": "固定木作 · 深色凹槽造型墙",
+   "path": "refs/jcard-wall.jpg",
+   "pages": [
+    "固定木作"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img31",
+   "label": "固定木作 · 嵌入式吧柜",
+   "path": "refs/jcab-cabinet.jpg",
+   "pages": [
+    "固定木作"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img32",
+   "label": "固定木作 · 弧形门扇",
+   "path": "refs/jcab-door.jpg",
+   "pages": [
+    "固定木作"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img33",
+   "label": "固定木作 · 藻井式吊顶",
+   "path": "refs/jcab-ceiling.jpg",
+   "pages": [
+    "固定木作"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img34",
+   "label": "固定木作 · 深色木质餐桌",
+   "path": "refs/173634104.jpg",
+   "pages": [
+    "固定木作"
+   ],
+   "alsoInProducts": true,
+   "replaced": false
+  },
+  {
+   "id": "img35",
+   "label": "资质证书 · 证书墙（CE/FCC/检测）",
+   "path": "refs/cert-wall.jpg",
+   "pages": [
+    "资质证书"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  },
+  {
+   "id": "img36",
+   "label": "博客 · 吧椅精选 封面",
+   "path": "refs/173631306.jpg",
+   "pages": [
+    "博客列表",
+    "博客文章"
+   ],
+   "alsoInProducts": false,
+   "replaced": false
+  }
+ ]
+}
