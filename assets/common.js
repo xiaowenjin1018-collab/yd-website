@@ -1,5 +1,8 @@
 /* YOU DESIGN — shared interactions for all 4 schemes */
 
+// 询盘表单通道：Cloudflare Worker 地址（已部署 2026-12-09）。
+var INQUIRY_ENDPOINT = 'https://yd-inquiry.sales1-74c.workers.dev';
+
 document.addEventListener('DOMContentLoaded', function () {
   /* ============================================================
      Dynamic site images — rendered from content/site-images.json.
@@ -200,9 +203,8 @@ document.addEventListener('DOMContentLoaded', function () {
   if (overlay) overlay.addEventListener('click', closeModal);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeModal(); });
 
-  // Real submit — hand the enquiry to WhatsApp with all fields pre-filled.
-  // Customer presses "Send enquiry" here, confirms in WhatsApp, and the message
-  // is delivered to our WhatsApp number. No backend / no email required.
+  // Real submit — POST to our backend (writes to inbox + logs the enquiry),
+  // with WhatsApp as fallback if the network path fails. No more double-step.
   var form = document.getElementById('rfqForm');
   if (form) {
     form.addEventListener('submit', function (e) {
@@ -210,21 +212,53 @@ document.addEventListener('DOMContentLoaded', function () {
       if (!form.reportValidity()) return;
       var labels = form.querySelectorAll('label');
       var fields = form.querySelectorAll('input, select, textarea');
+      var payload = { page: location.pathname };
       var lines = ['Hello YOU DESIGN,', '', 'I would like to request a quotation:', ''];
+      var keyMap = ['name', 'company', 'email', 'whatsapp', 'product', 'type', 'message'];
       for (var i = 0; i < fields.length; i++) {
         var val = (fields[i].value || '').trim();
         if (!val) continue;
         var lab = labels[i] ? labels[i].textContent.replace('&', 'and').trim() : 'Info';
         lines.push(lab + ': ' + val);
+        if (keyMap[i]) payload[keyMap[i]] = val;
       }
+      payload.website = ''; // honeypot — bots fill it, humans never see it
       lines.push('', 'Please send options, pricing and lead time. Thank you.');
       var text = lines.join('\n');
       var link = 'https://wa.me/' + waNumber + '?text=' + encodeURIComponent(text);
       var done = document.getElementById('rfqDone');
       var fallback = document.getElementById('rfqWaFallback');
-      if (fallback) fallback.href = link;
-      window.open(link, '_blank', 'noopener');
-      if (done) { done.style.display = 'block'; form.style.display = 'none'; }
+      var btn = form.querySelector('button[type="submit"]');
+      var oldLabel = btn ? btn.textContent : '';
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+
+      function finish(ok) {
+        if (btn) { btn.disabled = false; btn.textContent = oldLabel; }
+        if (done) {
+          done.style.display = 'block';
+          var h = done.querySelector('h4');
+          var p = done.querySelector('p');
+          var fb = done.querySelector('.rfq-wa-fallback');
+          if (ok) {
+            if (h) h.textContent = 'Thank you';
+            if (p) p.innerHTML = 'Your enquiry has been received. We will reply to your email within one business day.';
+            if (fb) fb.style.display = 'none';
+            form.reset();
+          } else {
+            if (h) h.textContent = 'One last step';
+            if (p) p.innerHTML = 'Our mail service is unavailable. Your message is ready in WhatsApp — press <b>Send</b> there.';
+            if (fb) { fb.style.display = 'inline-block'; fb.href = link; }
+          }
+        }
+      }
+
+      fetch(INQUIRY_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      }).then(function (r) { return r.json().catch(function () { return null; }); })
+        .then(function (d) { finish(!!(d && d.ok)); })
+        .catch(function () { finish(false); });
     });
   }
 
