@@ -1953,6 +1953,9 @@ function saveTextCfg(){
 function initTextUI(){
   $('textRefresh').onclick=function(){busy(true,'读取文案…');loadTextCfg().then(function(){busy(false);renderTextCfg();toast('已读取最新文案')}).catch(function(e){busy(false);toast('读取失败：'+e.message,true)})};
   $('textSave').onclick=saveTextCfg;
+  var _sw=window.switchView;
+  window.switchView=function(v){if(typeof _sw==='function')_sw(v);if(v==='text'&&!TCFG){loadTextCfg().then(function(){renderTextCfg()}).catch(function(e){})}};
+  if($('viewText')&&!$('viewText').hidden&&!TCFG){loadTextCfg().then(function(){renderTextCfg()}).catch(function(e){})}
 }
 if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initTextUI)}else{initTextUI()}
 
