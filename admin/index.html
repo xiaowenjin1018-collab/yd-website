@@ -1915,23 +1915,8 @@ if(saved){$('tk').value=saved;S.token=saved;
 
 })();
 
-</script>
 
-<!-- YD-ADMIN-TEXT-START -->
-<section id="viewText" hidden style="padding:22px 26px;max-width:900px">
-  <h2 style="font-size:18px;margin:6px 0 4px">✏️ 站点文案</h2>
-  <p style="color:var(--muted);font-size:12px;margin:0 0 8px">这里修改的文字会显示在网站对应位置。支持 <b>&lt;b&gt;</b> 加粗、<b>&lt;br&gt;</b> 换行标签。</p>
-  <div style="margin:0 0 18px"><button id="textRefresh" class="btn">🔄 读取最新文案</button></div>
-  <div id="textGroups"></div>
-  <div style="margin:24px 0 40px;padding-top:18px;border-top:1px solid var(--line-strong)">
-    <button id="textSave" class="btn primary">💾 保存文案并发布</button>
-    <span id="textMsg" style="margin-left:12px;font-size:12px;color:var(--muted)"></span>
-  </div>
-</section><!-- YD-ADMIN-TEXT-END -->
-</body>
 
-</html>
-/* YD-ADMIN-TEXT-JS-START */
 var TCFG=null,TTEXT_SHA=null;
 function loadTextCfg(){
   return gh('/repos/'+REPO+'/contents/content/site-text.json').then(function(d){
@@ -1967,4 +1952,18 @@ function saveTextCfg(){
 }
 $('textRefresh').onclick=function(){busy(true,'读取文案…');loadTextCfg().then(function(){busy(false);renderTextCfg();toast('已读取最新文案')}).catch(function(e){busy(false);toast('读取失败：'+e.message,true)})};
 $('textSave').onclick=saveTextCfg;
-/* YD-ADMIN-TEXT-JS-END */
+
+</script>
+<section id="viewText" hidden style="padding:22px 26px;max-width:900px">
+  <h2 style="font-size:18px;margin:6px 0 4px">✏️ 站点文案</h2>
+  <p style="color:var(--muted);font-size:12px;margin:0 0 8px">这里修改的文字会显示在网站对应位置。支持 <b>&lt;b&gt;</b> 加粗、<b>&lt;br&gt;</b> 换行标签。</p>
+  <div style="margin:0 0 18px"><button id="textRefresh" class="btn">🔄 读取最新文案</button></div>
+  <div id="textGroups"></div>
+  <div style="margin:24px 0 40px;padding-top:18px;border-top:1px solid var(--line-strong)">
+    <button id="textSave" class="btn primary">💾 保存文案并发布</button>
+    <span id="textMsg" style="margin-left:12px;font-size:12px;color:var(--muted)"></span>
+  </div>
+</section><!-- YD-ADMIN-TEXT-END -->
+</body>
+
+</html>
