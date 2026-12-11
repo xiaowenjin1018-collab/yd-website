@@ -1,0 +1,201 @@
+{
+ "version": 1,
+ "groups": [
+  {
+   "id": "global",
+   "page": "全站通用",
+   "label": "全站通用（页脚 / 品牌）",
+   "items": [
+    {
+     "key": "brand",
+     "label": "品牌名",
+     "value": "YOU DESIGN"
+    },
+    {
+     "key": "tagline",
+     "label": "品牌标语（页脚）",
+     "value": "High-end customized furniture for international buyers. Made to order in our own factories."
+    },
+    {
+     "key": "footer_whatsapp",
+     "label": "WhatsApp（页脚）",
+     "value": "WhatsApp<b>:</b> +86 134 3483 5596"
+    },
+    {
+     "key": "footer_email",
+     "label": "Email（页脚）",
+     "value": "Email<b>:</b> sales1@youdesignart.com"
+    },
+    {
+     "key": "footer_address",
+     "label": "Address 地址（页脚）",
+     "value": "Address<b>:</b> Floor 6, Block A3, Shanghua Zhizao Industrial Park, Lecong Town, Foshan City"
+    },
+    {
+     "key": "footer_copyright",
+     "label": "版权行",
+     "value": "© 2026 YOU DESIGN"
+    }
+   ]
+  },
+  {
+   "id": "home",
+   "page": "index.html",
+   "label": "首页",
+   "items": [
+    {
+     "key": "home_eyebrow",
+     "label": "首屏眉标",
+     "value": "YOU DESIGN · Gallery"
+    },
+    {
+     "key": "home_title",
+     "label": "首屏主标题",
+     "value": "What you design <b>we make it</b>"
+    },
+    {
+     "key": "home_intro_title",
+     "label": "介绍区标题",
+     "value": "Precision<br>in <b>every</b><br>detail."
+    },
+    {
+     "key": "title_index",
+     "label": "浏览器标题",
+     "value": "YOU DESIGN — Architectural Collection | Custom Furniture for Architects"
+    }
+   ]
+  },
+  {
+   "id": "products",
+   "page": "products.html",
+   "label": "产品目录",
+   "items": [
+    {
+     "key": "products_kicker",
+     "label": "眉标",
+     "value": "Catalogue"
+    },
+    {
+     "key": "products_title",
+     "label": "主标题",
+     "value": "357 specification-ready pieces"
+    },
+    {
+     "key": "title_products",
+     "label": "浏览器标题",
+     "value": "Products | YOU DESIGN — Architectural Collection"
+    }
+   ]
+  },
+  {
+   "id": "about",
+   "page": "about.html",
+   "label": "About",
+   "items": [
+    {
+     "key": "about_kicker",
+     "label": "眉标",
+     "value": "About YOU DESIGN"
+    },
+    {
+     "key": "about_title",
+     "label": "主标题",
+     "value": "A factory behind every promise"
+    },
+    {
+     "key": "title_about",
+     "label": "浏览器标题",
+     "value": "About Us | YOU DESIGN — A Manufacturing Partner"
+    }
+   ]
+  },
+  {
+   "id": "joinery",
+   "page": "joinery.html",
+   "label": "Joinery",
+   "items": [
+    {
+     "key": "joinery_kicker",
+     "label": "眉标",
+     "value": "Architectural joinery"
+    },
+    {
+     "key": "joinery_title",
+     "label": "主标题",
+     "value": "Built into the architecture."
+    },
+    {
+     "key": "title_joinery",
+     "label": "浏览器标题",
+     "value": "Architectural Joinery | YOU DESIGN"
+    }
+   ]
+  },
+  {
+   "id": "certificates",
+   "page": "certificates.html",
+   "label": "Certificates",
+   "items": [
+    {
+     "key": "certificates_kicker",
+     "label": "眉标",
+     "value": "Compliance"
+    },
+    {
+     "key": "certificates_title",
+     "label": "主标题",
+     "value": "Tested, certified, documented"
+    },
+    {
+     "key": "title_certificates",
+     "label": "浏览器标题",
+     "value": "Certificates &amp; Standards | YOU DESIGN"
+    }
+   ]
+  },
+  {
+   "id": "blog",
+   "page": "blog.html",
+   "label": "博客",
+   "items": [
+    {
+     "key": "blog_kicker",
+     "label": "眉标",
+     "value": "Journal"
+    },
+    {
+     "key": "blog_title",
+     "label": "主标题",
+     "value": "Ideas for better interiors"
+    },
+    {
+     "key": "title_blog",
+     "label": "浏览器标题",
+     "value": "Journal | YOU DESIGN"
+    }
+   ]
+  },
+  {
+   "id": "contact",
+   "page": "contact.html",
+   "label": "联系页",
+   "items": [
+    {
+     "key": "contact_kicker",
+     "label": "眉标",
+     "value": "Get in touch"
+    },
+    {
+     "key": "contact_title",
+     "label": "主标题",
+     "value": "Let us quote your project"
+    },
+    {
+     "key": "title_contact",
+     "label": "浏览器标题",
+     "value": "Contact | YOU DESIGN — Request a Quote"
+    }
+   ]
+  }
+ ]
+}
