@@ -35,7 +35,8 @@
   <h1 id="catHeading">357 specification-ready pieces</h1>
   <p>Every piece is made to order. Dimensions, finishes and materials are configurable — send your specification for a quotation.</p>
 </div></section>
-<div class="wrap"><div class="subnav" id="catNav"><a href="#all" class="active" data-cat="All">All</a><a href="#seating" data-cat="Seating">Seating</a><a href="#tables" data-cat="Tables">Tables</a><a href="#storage" data-cat="Storage">Storage</a><a href="#bedroom" data-cat="Bedroom">Bedroom</a><a href="#bath" data-cat="Bath">Bath</a><a href="#objects" data-cat="Objects">Objects</a></div>
+<div class="wrap"><div class="subnav" id="catNav"><a href="#all" class="active" data-cat="All">All</a><a href="#seating" class="" data-cat="SEATING">SEATING</a><a href="#tables" class="" data-cat="TABLES">TABLES</a><a href="#bedrooms" class="" data-cat="BEDROOMS">BEDROOMS</a><a href="#cabinets" class="" data-cat="CABINETS">CABINETS</a><a href="#bathmirror" class="" data-cat="BATH&amp;MIRROR">BATH&amp;MIRROR</a><a href="#rugs" class="" data-cat="RUGS">RUGS</a><a href="#lightings" class="" data-cat="LIGHTINGS">LIGHTINGS</a></div>
+<div id="subNav" style="display:none;flex-wrap:wrap;gap:0;border-bottom:1px solid var(--line)"></div>
 <div class="cat-tools"><label for="catSearch">Search the catalogue</label><input id="catSearch" type="search" placeholder="Search by name or code, e.g. Lapiaz" autocomplete="off"><select id="catSort" aria-label="Sort products"><option value="default">Sort: Featured</option><option value="name">Sort: Name A–Z</option><option value="code">Sort: Code</option><option value="cat">Sort: Category</option></select></div></div>
 <section class="section wrap" id="all"><div class="cat-head"><h2>Complete catalogue</h2><span id="catCount">357 pieces · all made to order</span></div>
 <div class="cat-empty" id="catEmpty">No pieces match this filter. Try another category or clear the search.</div>
@@ -2559,12 +2560,12 @@
           function clip(s,n){s=String(s||'');return s.length>n?s.slice(0,n).replace(/\s+\S*$/,'')+'…':s}
           var html='';
           d.products.forEach(function(p){
-            var id=esc(p.id),nm=esc(p.name),code=esc(p.code),cat=esc(p.cat||'Objects');
+            var id=esc(p.id),nm=esc(p.name),code=esc(p.code),cat=esc(p.cat||'Objects'),pvsub=esc(p.sub||'');
             var img=esc(p.img||''),desc=esc(clip(p.desc,150)),sp=p.spec||{};
             var specHtml='';
             if(sp.Width)specHtml+='<div>W <b>'+esc(sp.Width)+'</b></div>';
             if(sp.MOQ)specHtml+='<div>MOQ <b>'+esc(sp.MOQ)+'</b></div>';
-            html+='<article class="pcard reveal" data-cat="'+cat+'" id="'+id+'">'
+            html+='<article class="pcard reveal" data-cat="'+cat+'" data-sub="'+pvsub+'" id="'+id+'">'
               +'<div class="im"><a href="product-detail.html?id='+id+'"><img src="'+img+'" alt="'+nm+'" loading="lazy"></a></div>'
               +'<div class="body"><div class="row"><span class="tag">'+cat+'</span><span class="code">'+code+'</span></div>'
               +'<h4>'+nm+'</h4><p>'+desc+'</p>'
@@ -2581,7 +2582,8 @@
   var links=Array.prototype.slice.call(document.querySelectorAll('#catNav a'));
   var search=document.getElementById('catSearch'), sort=document.getElementById('catSort');
   var countEl=document.getElementById('catCount'), heading=document.getElementById('catHeading'), emptyEl=document.getElementById('catEmpty');
-  var PAGE=24, shown=PAGE, cat='All', term='', order='default';
+  var PAGE=24, shown=PAGE, cat='All', sub='', term='', order='default';
+  var TREE={"SEATING": ["Sofas", "Lounge", "Dining Chairs", "Desk Chairs", "Benches&Ottomans", "Bar&Counter Stool"], "TABLES": ["Coffee Tables", "Side Tables", "Dining Tables", "Desks", "Conference Tables", "Console Tables", "Dressing Table"], "BEDROOMS": ["Beds", "Dressers", "Headboards", "Nightstands", "Dressing Tables"], "CABINETS": [], "BATH&MIRROR": ["Bath", "Mirrors"], "RUGS": [], "LIGHTINGS": ["Chandeliers", "Floor Light", "Desk Light", "Wall Light"]};
 
   var pager=document.createElement('div');
   pager.style.cssText='display:flex;justify-content:center;padding:40px 0 8px';
@@ -2604,6 +2606,7 @@
   function apply(){
     var vis=cards.filter(function(c){
       if(cat!=='All'&&c.getAttribute('data-cat')!==cat) return false;
+      if(sub&&c.getAttribute('data-sub')!==sub) return false;
       if(term){
         var hay=(nameOf(c)+' '+codeOf(c)+' '+(c.getAttribute('data-cat')||'')).toLowerCase();
         if(hay.indexOf(term)<0) return false;
@@ -2625,7 +2628,7 @@
 
     var n=vis.length;
     if(countEl) countEl.textContent=n+' piece'+(n===1?'':'s')+' · '+(cat==='All'?'all made to order':cat.toLowerCase()+' collection');
-    if(heading) heading.textContent=n+' specification-ready piece'+(n===1?'':'s')+(cat==='All'?'':(cat==='Seating'?' for seating':' in '+cat.toLowerCase()));
+    if(heading) heading.textContent=n+' specification-ready piece'+(n===1?'':'s')+(cat==='All'?'':(sub?' in '+sub.toLowerCase():' in '+cat.toLowerCase()));
     btn.style.display=vis.length>shown?'':'none';
     btn.textContent='Load more ('+Math.max(0,vis.length-shown)+' left)';
     links.forEach(function(a){a.classList.toggle('active',a.getAttribute('data-cat')===cat)});
@@ -2633,8 +2636,22 @@
   }
   links.forEach(function(a){a.addEventListener('click',function(e){
     e.preventDefault();
-    cat=a.getAttribute('data-cat'); shown=PAGE; apply();
+    cat=a.getAttribute('data-cat'); sub=''; shown=PAGE; renderSub(); apply();
   })});
+  function renderSub(){
+    var box=document.getElementById('subNav');
+    var list=TREE[cat]||[];
+    if(!list.length){box.style.display='none';box.innerHTML='';return}
+    box.style.display='flex';
+    var h='';
+    list.forEach(function(s){
+      h+='<a href="javascript:void(0)" data-sub="'+s.replace(/&/g,'&amp;')+'" style="padding:11px 18px;font-size:11px;letter-spacing:1px;text-transform:uppercase;border-right:1px solid var(--line);color:'+(s===sub?'var(--ink)':'var(--muted)')+';background:'+(s===sub?'var(--soft)':'transparent')+';cursor:pointer;font-weight:'+(s===sub?'600':'400')+'">'+s.replace(/&/g,'&amp;')+'</a>';
+    });
+    box.innerHTML=h;
+    Array.prototype.slice.call(box.querySelectorAll('a')).forEach(function(a){
+      a.addEventListener('click',function(){sub=(sub===a.getAttribute('data-sub')?'':a.getAttribute('data-sub'));shown=PAGE;renderSub();apply()});
+    });
+  }
   if(search){
     var t=null;
     search.addEventListener('input',function(){
@@ -2646,6 +2663,7 @@
   btn.addEventListener('click',function(){shown+=PAGE;apply()});
   window.addEventListener('hashchange',function(){var next=catFromHash();if(next!==cat){cat=next;shown=PAGE;apply()}});
   cat=catFromHash();
+  renderSub();
   apply();
 })();
 </script>
