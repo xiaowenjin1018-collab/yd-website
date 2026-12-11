@@ -506,7 +506,7 @@ td.name .sub{display:block;color:var(--muted);font-size:11px;margin-top:2px;over
 
       <button data-view="products" class="cur">📦 产品管理</button>
 
-      <button data-view="images">🖼 页面图片</button><!-- YD-ADMIN-TEXT-START --><button data-view="text">✏️ 站点文案</button><!-- YD-ADMIN-TEXT-END -->
+      <button data-view="images">🖼 页面图片</button>
 
     </div>
 
@@ -1226,8 +1226,6 @@ function switchView(v){
   $('viewProducts').hidden=(v!=='products');
 
   $('viewImages').hidden=(v!=='images');
-  $('viewText').hidden=(v!=='text');
-  if(v==='text'){if(!TCFG){loadTextCfg().then(function(){renderTextCfg()}).catch(function(e){toast('文案读取失败：'+e.message,true)})}}
 
   if(v==='images'){if(!S.imgs.length){busy(true,'正在读取页面图片…');loadImages().then(function(n){busy(false);renderImages();toast('已加载 '+n+' 个图片区块')}).catch(function(e){busy(false);toast('读取失败：'+e.message,true)})}else renderImages()}
 
@@ -1915,61 +1913,9 @@ if(saved){$('tk').value=saved;S.token=saved;
 
 })();
 
-
-
-var TCFG=null,TTEXT_SHA=null;
-function loadTextCfg(){
-  return gh('/repos/'+REPO+'/contents/content/site-text.json').then(function(d){
-    if(typeof d.content!=='string')throw new Error('文案配置读取失败');
-    TCFG=JSON.parse(b64utf8(d.content));TTEXT_SHA=d.sha;return TCFG;
-  });
-}
-function txtEsc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
-function renderTextCfg(){
-  var box=$('textGroups');if(!TCFG||!box)return;
-  var html='';
-  TCFG.groups.forEach(function(g,gi){
-    html+='<div class="group" style="margin:0 0 20px"><h3 style="font-size:13px;color:var(--gold);border-bottom:1px solid var(--line-strong);padding-bottom:7px;margin:0 0 10px">'+txtEsc(g.label)+'</h3>';
-    g.items.forEach(function(it,ii){
-      html+='<div class="field"><label>'+txtEsc(it.label)+'</label><input data-tk="'+gi+':'+ii+'" value="'+txtEsc(it.value)+'"></div>';
-    });
-    html+='</div>';
-  });
-  box.innerHTML=html;
-  box.querySelectorAll('[data-tk]').forEach(function(inp){
-    inp.oninput=function(){var a=inp.getAttribute('data-tk').split(':');TCFG.groups[+a[0]].items[+a[1]].value=inp.value};
-  });
-}
-function saveTextCfg(){
-  if(!TCFG){toast('请先读取文案',true);return}
-  busy(true,'正在发布文案…');
-  gh('/repos/'+REPO+'/contents/content/site-text.json?ref='+BRANCH).then(function(d){TTEXT_SHA=d.sha;
-    return gh('/repos/'+REPO+'/contents/content/site-text.json',{method:'PUT',body:{
-      message:'站点文案更新（'+new Date().toLocaleString('zh-CN')+'）',
-      content:utf8b64(JSON.stringify(TCFG,null,1)),sha:TTEXT_SHA,branch:BRANCH}});
-  }).then(function(){busy(false);$('textMsg').textContent='已发布，网站约 1–2 分钟后更新';toast('文案已发布')})
-    .catch(function(e){busy(false);toast('文案发布失败：'+e.message,true)});
-}
-function initTextUI(){
-  $('textRefresh').onclick=function(){busy(true,'读取文案…');loadTextCfg().then(function(){busy(false);renderTextCfg();toast('已读取最新文案')}).catch(function(e){busy(false);toast('读取失败：'+e.message,true)})};
-  $('textSave').onclick=saveTextCfg;
-  var _sw=window.switchView;
-  window.switchView=function(v){if(typeof _sw==='function')_sw(v);if(v==='text'&&!TCFG){loadTextCfg().then(function(){renderTextCfg()}).catch(function(e){})}};
-  if($('viewText')&&!$('viewText').hidden&&!TCFG){loadTextCfg().then(function(){renderTextCfg()}).catch(function(e){})}
-}
-if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initTextUI)}else{initTextUI()}
-
 </script>
-<section id="viewText" hidden style="padding:22px 26px;max-width:900px">
-  <h2 style="font-size:18px;margin:6px 0 4px">✏️ 站点文案</h2>
-  <p style="color:var(--muted);font-size:12px;margin:0 0 8px">这里修改的文字会显示在网站对应位置。支持 <b>&lt;b&gt;</b> 加粗、<b>&lt;br&gt;</b> 换行标签。</p>
-  <div style="margin:0 0 18px"><button id="textRefresh" class="btn">🔄 读取最新文案</button></div>
-  <div id="textGroups"></div>
-  <div style="margin:24px 0 40px;padding-top:18px;border-top:1px solid var(--line-strong)">
-    <button id="textSave" class="btn primary">💾 保存文案并发布</button>
-    <span id="textMsg" style="margin-left:12px;font-size:12px;color:var(--muted)"></span>
-  </div>
-</section><!-- YD-ADMIN-TEXT-END -->
+
 </body>
 
 </html>
+
