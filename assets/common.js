@@ -4,6 +4,29 @@
 var INQUIRY_ENDPOINT = 'https://yd-inquiry.sales1-74c.workers.dev';
 
 document.addEventListener('DOMContentLoaded', function () {
+/* YD-TEXT-RENDER-START · 站点文案渲染（可整段删除回退） */
+  (function () {
+    var cfg = null;
+    try {
+      var x = new XMLHttpRequest();
+      x.open('GET', 'content/site-text.json', false);
+      x.send(null);
+      if (x.status === 200 || (x.status === 0 && x.responseText)) cfg = JSON.parse(x.responseText);
+    } catch (e) { cfg = null; }
+    if (!cfg || !cfg.groups) return;
+    var map = {};
+    cfg.groups.forEach(function (g) { (g.items || []).forEach(function (it) { map[it.key] = it.value; }); });
+    // title 标签：innerHTML 不支持，用 textContent（去掉可能的 <b>，一般为纯文本）
+    document.querySelectorAll('title[data-text]').forEach(function (el) {
+      var v = map[el.getAttribute('data-text')];
+      if (v != null) el.textContent = String(v).replace(/<[^>]+>/g, '');
+    });
+    document.querySelectorAll('[data-text]:not(title)').forEach(function (el) {
+      var v = map[el.getAttribute('data-text')];
+      if (v != null) el.innerHTML = v;
+    });
+  })();
+/* YD-TEXT-RENDER-END */
   /* ============================================================
      Dynamic site images — rendered from content/site-images.json.
      Runs FIRST so carousels and reveal observers see the final DOM.
