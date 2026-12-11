@@ -1,10 +1,10 @@
 /* YOU DESIGN — shared interactions for all 4 schemes */
 
-// 询盘表单通道：Cloudflare Worker 地址（已部署 2026-12-09）。
+// Inquiry form channel: Cloudflare Worker endpoint (deployed 2026-12-09).
 var INQUIRY_ENDPOINT = 'https://yd-inquiry.sales1-74c.workers.dev';
 
 document.addEventListener('DOMContentLoaded', function () {
-/* YD-TEXT-RENDER-START · 站点文案渲染（可整段删除回退） */
+/* YD-TEXT-RENDER-START · Site text rendering (remove this block to revert) */
   (function () {
     var cfg = null;
     try {
@@ -16,7 +16,7 @@ document.addEventListener('DOMContentLoaded', function () {
     if (!cfg || !cfg.groups) return;
     var map = {};
     cfg.groups.forEach(function (g) { (g.items || []).forEach(function (it) { map[it.key] = it.value; }); });
-    // title 标签：innerHTML 不支持，用 textContent（去掉可能的 <b>，一般为纯文本）
+    // title tag: innerHTML unsupported, use textContent (strip any <b>; usually plain text)
     document.querySelectorAll('title[data-text]').forEach(function (el) {
       var v = map[el.getAttribute('data-text')];
       if (v != null) el.textContent = String(v).replace(/<[^>]+>/g, '');
