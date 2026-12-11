@@ -1950,8 +1950,11 @@ function saveTextCfg(){
   }).then(function(){busy(false);$('textMsg').textContent='已发布，网站约 1–2 分钟后更新';toast('文案已发布')})
     .catch(function(e){busy(false);toast('文案发布失败：'+e.message,true)});
 }
-$('textRefresh').onclick=function(){busy(true,'读取文案…');loadTextCfg().then(function(){busy(false);renderTextCfg();toast('已读取最新文案')}).catch(function(e){busy(false);toast('读取失败：'+e.message,true)})};
-$('textSave').onclick=saveTextCfg;
+function initTextUI(){
+  $('textRefresh').onclick=function(){busy(true,'读取文案…');loadTextCfg().then(function(){busy(false);renderTextCfg();toast('已读取最新文案')}).catch(function(e){busy(false);toast('读取失败：'+e.message,true)})};
+  $('textSave').onclick=saveTextCfg;
+}
+if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',initTextUI)}else{initTextUI()}
 
 </script>
 <section id="viewText" hidden style="padding:22px 26px;max-width:900px">
