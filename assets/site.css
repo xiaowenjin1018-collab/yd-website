@@ -335,3 +335,13 @@ h1,h2,h3,h4{font-family:Georgia,"Times New Roman",serif;font-weight:400}
   .hero-l{padding:44px 22px 40px;min-height:auto}
   .pcard .im img{padding:8px}
 }
+
+/* ===== INSTAGRAM BUTTON (added for client) ===== */
+.ig-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid currentColor;opacity:.9;transition:opacity .2s,border-color .2s,color .2s;vertical-align:middle;line-height:1;text-decoration:none}
+.ig-btn svg{width:17px;height:17px;display:block;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+/* 深色页脚：继承浅色，hover 亮金（!important 压过 palette 的强制色） */
+.foot-col a.ig-btn,.foot-bottom a.ig-btn{display:inline-flex;width:34px;height:34px;margin:8px 0 0;padding:0;color:#efe9db!important;font-size:0}
+.foot-col a.ig-btn:hover,.foot-bottom a.ig-btn:hover{color:#c9a55a!important;border-color:#c9a55a!important;opacity:1}
+/* 浅色信息区：墨色，hover 金 */
+.contact-grid .info a.ig-btn{display:inline-flex;width:30px;height:30px;margin:0;padding:0;color:#1c1a17;border-color:#1c1a17}
+.contact-grid .info a.ig-btn:hover{color:#9a7842;border-color:#9a7842;opacity:1}
